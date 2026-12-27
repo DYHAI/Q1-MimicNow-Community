@@ -35,9 +35,13 @@ Q1（22 自由度），同时保留 Unitree G1（29 自由度）模型与 RTX 50
 | Unitree G1 · RTX 5060 Ti 16 GB | 900 s | 8,614,080（iter 772） | 893.0 s | — | 论文预算内对照，未跑 772-iter 全库 | — | — |
 | Unitree G1 · 5,100 iter | 等计算量 55.36M | 55,356,480 | 4,361.2 s | 746.4 s | **0** | **0.953427** | **29.0 mm** |
 | QyroTech Q1 · 5,100 iter | 等计算量 55.36M | 55,356,480 | 4,277.8 s（1 h 11 min） | 1,148.0 s | **1,494（1.154%）** | **0.852387** | **34.0 mm** |
+| QyroTech Q1 · 5,100→10,000 续训 | 新增 4,900 iter / 总 108.55M | 108,552,960 | 新增 3,410.7 s（总 2 h 8 min） | 1,116.4 s | **1,494（1.154%）** | 0.844430 | 36.0 mm |
 
 Q1 在同样的 55.36M 环境步预算下追踪 22-DoF 小尺寸人形；其动力学和关节限位与 G1 不同，
 不能把 G1 的零失败率直接外推到 Q1。这里的 Q1 数字是本次公开配置实际训练、实际评测的结果。
+5,100→10,000 续训使用 5,100 的 policy 热启动，world model 与 critic 重新初始化（原推理
+checkpoint 不含这些训练状态）。续训后失败集合与 5,100 完全相同，norm return 和位置 RMSE
+略差，因此两个权重都保留；Web 和 Remote 默认使用评测更好的 5,100 权重。
 
 ![Q1 MimicNow web viewer](docs/q1_mimicnow_web.png)
 
@@ -229,16 +233,24 @@ weights/
   g1_rtx5060ti_900s.pt
   g1_5100steps_129514.pt
   q1_5100steps_129514.pt
+  q1_10000steps_129514.pt
 results/
   g1_rtx5060ti_900s/{timing.json,train_log.csv}
   g1_5100steps_129514/{timing.json,train_log.csv,full_evaluation.json}
   q1_5100steps_129514/{timing.json,train_log.csv,full_evaluation.json}
+  q1_10000steps_129514/{args.json,timing.json,train_log.csv,full_evaluation.json}
 checkpoints/
   mimicnow_seed0..9.pt
 ```
 
 ## 已知限制
 
+- **Q1 USD 固定 root**：从 Q1 URDF 转换的 USD 在 Isaac Lab Newton 中没有 floating joint，
+  `root_link_pose_w` 会停在每个 clip 的 reset 第一帧。因此当前 5,100 / 10,000 评测的
+  1,494 个失败集合完全相同，主要由参考 root 相对固定 root 的偏离决定，norm return 则反映
+  肢体跟踪质量。若需要真正的 floating-base 行走/翻身全身策略，需要重建含 free joint 的
+  Q1 USD 并重新训练、评测；Remote 演示站为兼容现有权重采用了固定 root 锚点 + 参考 root
+  驱动的混合方案。
 - G1→Q1 是逐 clip 根节点缩放加同名关节重定向，不是全身运动学重定向优化；Q1 没有 G1 的
   `waist_pitch` 和 wrist 自由度，部分原动作在 Q1 限位下并不可实现为原样。
 - BONES-SEED 是受控数据集，仓库不分发原始动作数据；复现需要自行接受其许可并下载。

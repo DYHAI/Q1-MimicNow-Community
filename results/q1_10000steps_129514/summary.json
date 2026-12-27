@@ -1,0 +1,18 @@
+{
+  "robot": "q1",
+  "iterations": 10000,
+  "environment_steps": 108552960,
+  "training_wall_seconds": 3410.663539523026,
+  "training_note": "continuation from Q1 5,100 iteration checkpoint; world model and critic started fresh",
+  "evaluation_wall_seconds": 1116.4456068289,
+  "evaluated_clips": 129514,
+  "n_failed": 1494,
+  "norm_return": 0.8444295715942648,
+  "mean_body_position_rmse_m": 0.0360090975011002,
+  "n_margin_over_0p8": 3685,
+  "n_margin_over_0p9": 2197,
+  "evaluation_width": 4096,
+  "vector_steps": 15980,
+  "checkpoint": "weights/q1_10000steps_129514.pt",
+  "checkpoint_sha256": "2b1a4b1bdc238802192cd06016cb532bb561473cb9197f2c0b02a16b9281dbaf"
+}
