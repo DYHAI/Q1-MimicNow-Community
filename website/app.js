@@ -764,7 +764,7 @@ async function boot() {
     fetchChecked('./assets/demo.json', '动作目录'),
     fetchChecked('./assets/q1_motions.bin', '动作数据'),
   ]);
-  setLoad(0.24, '正在解析 Q1 模型与 44 段精选动作…');
+  setLoad(0.24, '正在解析 Q1 模型与动作数据…');
   const [modelBin, modelJson, demoJson, motionBin] = await Promise.all([
     modelResponse.arrayBuffer(),
     modelMetaResponse.json(),
@@ -774,7 +774,8 @@ async function boot() {
   modelAssets = modelJson;
   demoData = demoJson;
   motionBuffer = new Float32Array(motionBin);
-  setLoad(0.58, '正在构建 Q1 三维场景…');
+  const mainMotionCount = demoData.categories.reduce((count, category) => count + category.clips.length, 0);
+  setLoad(0.58, `正在加载 Q1 模型与 ${mainMotionCount} 段动作…`);
 
   setupThree();
   const geometries = cachedGeometryBuilder(modelAssets, modelBin);
