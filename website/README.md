@@ -48,9 +48,9 @@ action noise).  The standard full-library result is always kept separate in the 
 
 - Search or use the drop-down to choose among all 44 showcase clips.  The 29 successful
   clips sort first, followed by a final "Failed" group with the 15 failed showcase clips;
-  the dedicated failure drop-down below the list additionally expands all 50 examples.
+  the dedicated failure drop-down after the help section additionally expands all 50 examples.
 - The separate failure drop-down expands 50 real failures from the full-library evaluation
-  in the current build.
+  in the current build and sits below the help section.
 - Drag to orbit, right-drag to pan, scroll to zoom.
 - `Space`: play/pause, `R`: restart, `N`/`B`: next/previous clip, `G`: optional motion
   trail (blue trail is off by default),

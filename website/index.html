@@ -45,22 +45,6 @@
 
       <div id="clips" class="clip-scroll" role="listbox" aria-label="动作类别"></div>
 
-      <details id="failure-group" class="failure-box">
-        <summary>
-          <span>
-            <b id="failure-title">失败动作</b>
-            <small id="failure-note">等待全库评测</small>
-          </span>
-          <span id="failure-count" class="failure-badge">—</span>
-        </summary>
-        <div class="failure-body">
-          <label class="select-label" id="failure-select-label" for="failure-select">下拉查看失败动作</label>
-          <div class="select-wrap failure-select">
-            <select id="failure-select" aria-label="选择失败动作"></select>
-          </div>
-          <div id="failed-clips" class="failed-list" role="listbox" aria-label="失败动作列表"></div>
-        </div>
-      </details>
     </section>
 
     <details class="group" id="grp-sim" open>
@@ -114,6 +98,23 @@
       <p><kbd>Space</kbd> 播放 / 暂停 · <kbd>R</kbd> 重播 · <kbd>N</kbd> / <kbd>B</kbd> 下一段 / 上一段 · <kbd>/</kbd> 搜索。</p>
       <p class="about">三维视图播放 Q1 参考轨迹；地面贴合修正会按帧抬高视觉 root 以避免参考网格穿地，关闭后显示未修正轨迹。底部的终止 Margin、成功/失败与 RMSE 来自仿真策略的全库评测。</p>
       <p class="about" id="about"></p>
+    </details>
+
+    <details id="failure-group" class="failure-box">
+      <summary>
+        <span>
+          <b id="failure-title">失败动作</b>
+          <small id="failure-note">等待全库评测</small>
+        </span>
+        <span id="failure-count" class="failure-badge">—</span>
+      </summary>
+      <div class="failure-body">
+        <label class="select-label" id="failure-select-label" for="failure-select">下拉查看失败动作</label>
+        <div class="select-wrap failure-select">
+          <select id="failure-select" aria-label="选择失败动作"></select>
+        </div>
+        <div id="failed-clips" class="failed-list" role="listbox" aria-label="失败动作列表"></div>
+      </div>
     </details>
   </aside>
 
