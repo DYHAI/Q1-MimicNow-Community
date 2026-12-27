@@ -30,459 +30,206 @@
   "library_motion_count": 129514,
   "library_frame_count": 47333530,
   "default_clip": "walk_forward_stop_002__A041",
-  "ground_clearance_epsilon_m": 0.002,
+  "ground_clearance_epsilon_m": 0.005,
   "categories": [
     {
-      "name": "翻腾与落地",
-      "name_en": "Flips & rolls",
+      "name": "行走与跑动",
+      "name_en": "Everyday",
       "clips": [
         {
-          "name": "flip_360_002__A304",
-          "label": "前空翻 360°",
-          "category": "翻腾与落地",
-          "category_en": "Flips & rolls",
-          "frames": 416,
-          "duration": 8.32,
-          "frame_offset": 0,
+          "name": "walk_forward_stop_002__A041",
+          "label": "行走并停下",
+          "category": "行走与跑动",
+          "category_en": "Everyday",
+          "frames": 594,
+          "duration": 11.88,
+          "frame_offset": 15180,
           "stride": 30,
           "evaluation": {
-            "failed": true,
-            "norm_return": 0.21082,
-            "body_position_rmse_m": 0.0868,
-            "first_failure_seconds": 2.18,
-            "max_termination_margin": 1.0,
-            "survived_steps": 109,
-            "full_reference_steps": 415
+            "failed": false,
+            "norm_return": 0.89198,
+            "body_position_rmse_m": 0.01601,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.1454,
+            "survived_steps": 593,
+            "full_reference_steps": 593
           }
         },
         {
-          "name": "flip_360_hero_landing_001__A304",
-          "label": "前空翻 360° · 英雄落地",
-          "category": "翻腾与落地",
-          "category_en": "Flips & rolls",
-          "frames": 428,
-          "duration": 8.56,
-          "frame_offset": 416,
+          "name": "walk_hands_on_back_loop_001__A182",
+          "label": "背手行走",
+          "category": "行走与跑动",
+          "category_en": "Everyday",
+          "frames": 306,
+          "duration": 6.12,
+          "frame_offset": 15774,
           "stride": 30,
           "evaluation": {
-            "failed": true,
-            "norm_return": 0.52353,
-            "body_position_rmse_m": 0.05558,
-            "first_failure_seconds": 4.96,
-            "max_termination_margin": 1.0,
-            "survived_steps": 248,
-            "full_reference_steps": 427
+            "failed": false,
+            "norm_return": 0.79284,
+            "body_position_rmse_m": 0.02374,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.1079,
+            "survived_steps": 305,
+            "full_reference_steps": 305
           }
         },
         {
-          "name": "flip_180_R_001__A304",
-          "label": "前空翻 180°",
-          "category": "翻腾与落地",
-          "category_en": "Flips & rolls",
-          "frames": 280,
-          "duration": 5.6,
-          "frame_offset": 844,
+          "name": "jog_ff_loop_180_R_001__A050",
+          "label": "慢跑",
+          "category": "行走与跑动",
+          "category_en": "Everyday",
+          "frames": 407,
+          "duration": 8.14,
+          "frame_offset": 16080,
           "stride": 30,
           "evaluation": {
-            "failed": true,
-            "norm_return": 0.27477,
-            "body_position_rmse_m": 0.07785,
-            "first_failure_seconds": 2.56,
-            "max_termination_margin": 1.0,
-            "survived_steps": 128,
-            "full_reference_steps": 279
+            "failed": false,
+            "norm_return": 0.80841,
+            "body_position_rmse_m": 0.0249,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.1249,
+            "survived_steps": 406,
+            "full_reference_steps": 406
           }
         },
         {
-          "name": "flip_090_002__A304",
-          "label": "前空翻 90°",
-          "category": "翻腾与落地",
-          "category_en": "Flips & rolls",
-          "frames": 316,
-          "duration": 6.32,
-          "frame_offset": 1124,
+          "name": "run_start_180_R_001__A328",
+          "label": "转身起跑",
+          "category": "行走与跑动",
+          "category_en": "Everyday",
+          "frames": 184,
+          "duration": 3.68,
+          "frame_offset": 16487,
           "stride": 30,
           "evaluation": {
-            "failed": true,
-            "norm_return": 0.22486,
-            "body_position_rmse_m": 0.09084,
-            "first_failure_seconds": 2.22,
-            "max_termination_margin": 1.0,
-            "survived_steps": 111,
-            "full_reference_steps": 315
+            "failed": false,
+            "norm_return": 0.76833,
+            "body_position_rmse_m": 0.03802,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.2154,
+            "survived_steps": 183,
+            "full_reference_steps": 183
+          }
+        },
+        {
+          "name": "turn_run_360_R_003__A332_M",
+          "label": "转体跑 360°",
+          "category": "行走与跑动",
+          "category_en": "Everyday",
+          "frames": 156,
+          "duration": 3.12,
+          "frame_offset": 16671,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.51794,
+            "body_position_rmse_m": 0.04431,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.2175,
+            "survived_steps": 155,
+            "full_reference_steps": 155
+          }
+        },
+        {
+          "name": "titan_run_R_001__A529",
+          "label": "Titan 跑",
+          "category": "行走与跑动",
+          "category_en": "Everyday",
+          "frames": 192,
+          "duration": 3.84,
+          "frame_offset": 16827,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.68379,
+            "body_position_rmse_m": 0.03097,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.1596,
+            "survived_steps": 191,
+            "full_reference_steps": 191
           }
         }
       ]
     },
     {
-      "name": "旋转与跳跃",
-      "name_en": "Spins & jumps",
+      "name": "运动与对抗",
+      "name_en": "Sports",
       "clips": [
         {
-          "name": "fire_in_the_hole_180_R_002__A474",
-          "label": "Fire in the hole 180°",
-          "category": "旋转与跳跃",
-          "category_en": "Spins & jumps",
-          "frames": 221,
-          "duration": 4.42,
-          "frame_offset": 1440,
-          "stride": 30,
-          "evaluation": {
-            "failed": true,
-            "norm_return": 0.22999,
-            "body_position_rmse_m": 0.15692,
-            "first_failure_seconds": 1.3,
-            "max_termination_margin": 1.0,
-            "survived_steps": 65,
-            "full_reference_steps": 220
-          }
-        },
-        {
-          "name": "fire_in_the_hole_270_R_001__A474",
-          "label": "Fire in the hole 270°",
-          "category": "旋转与跳跃",
-          "category_en": "Spins & jumps",
-          "frames": 221,
-          "duration": 4.42,
-          "frame_offset": 1661,
-          "stride": 30,
-          "evaluation": {
-            "failed": true,
-            "norm_return": 0.12974,
-            "body_position_rmse_m": 0.11948,
-            "first_failure_seconds": 0.68,
-            "max_termination_margin": 1.0,
-            "survived_steps": 34,
-            "full_reference_steps": 220
-          }
-        },
-        {
-          "name": "fire_in_the_hole_360_R_003__A475",
-          "label": "Fire in the hole 360°",
-          "category": "旋转与跳跃",
-          "category_en": "Spins & jumps",
-          "frames": 265,
-          "duration": 5.3,
-          "frame_offset": 1882,
-          "stride": 30,
-          "evaluation": {
-            "failed": true,
-            "norm_return": 0.3681,
-            "body_position_rmse_m": 0.06341,
-            "first_failure_seconds": 2.14,
-            "max_termination_margin": 1.0,
-            "survived_steps": 107,
-            "full_reference_steps": 264
-          }
-        },
-        {
-          "name": "fancy_spin_R_001__A431",
-          "label": "花式旋转",
-          "category": "旋转与跳跃",
-          "category_en": "Spins & jumps",
-          "frames": 343,
-          "duration": 6.86,
-          "frame_offset": 2147,
+          "name": "scissor_kick_R_002__A362",
+          "label": "剪刀踢",
+          "category": "运动与对抗",
+          "category_en": "Sports",
+          "frames": 232,
+          "duration": 4.64,
+          "frame_offset": 13420,
           "stride": 30,
           "evaluation": {
             "failed": false,
-            "norm_return": 0.87821,
-            "body_position_rmse_m": 0.01892,
+            "norm_return": 0.89488,
+            "body_position_rmse_m": 0.03953,
             "first_failure_seconds": null,
-            "max_termination_margin": 0.0842,
-            "survived_steps": 342,
-            "full_reference_steps": 342
+            "max_termination_margin": 0.2924,
+            "survived_steps": 231,
+            "full_reference_steps": 231
           }
         },
         {
-          "name": "turn_jump_360_002__A054_M",
-          "label": "转体跳 360°",
-          "category": "旋转与跳跃",
-          "category_en": "Spins & jumps",
-          "frames": 299,
-          "duration": 5.98,
-          "frame_offset": 2490,
+          "name": "shadow_boxing_R_001__A362",
+          "label": "空击拳",
+          "category": "运动与对抗",
+          "category_en": "Sports",
+          "frames": 521,
+          "duration": 10.42,
+          "frame_offset": 13652,
           "stride": 30,
           "evaluation": {
             "failed": false,
-            "norm_return": 0.78385,
-            "body_position_rmse_m": 0.02697,
+            "norm_return": 0.80123,
+            "body_position_rmse_m": 0.03759,
             "first_failure_seconds": null,
-            "max_termination_margin": 0.2514,
-            "survived_steps": 298,
-            "full_reference_steps": 298
+            "max_termination_margin": 0.3979,
+            "survived_steps": 520,
+            "full_reference_steps": 520
           }
         },
         {
-          "name": "broad_jump_002__A359",
-          "label": "双脚立定跳远",
-          "category": "旋转与跳跃",
-          "category_en": "Spins & jumps",
-          "frames": 263,
-          "duration": 5.26,
-          "frame_offset": 2789,
-          "stride": 30,
-          "evaluation": {
-            "failed": true,
-            "norm_return": 0.46232,
-            "body_position_rmse_m": 0.12038,
-            "first_failure_seconds": 3.24,
-            "max_termination_margin": 1.0,
-            "survived_steps": 162,
-            "full_reference_steps": 262
-          }
-        },
-        {
-          "name": "jump_001__A036",
-          "label": "原地起跳",
-          "category": "旋转与跳跃",
-          "category_en": "Spins & jumps",
-          "frames": 281,
-          "duration": 5.62,
-          "frame_offset": 3052,
+          "name": "squat_001__A362",
+          "label": "深蹲",
+          "category": "运动与对抗",
+          "category_en": "Sports",
+          "frames": 494,
+          "duration": 9.88,
+          "frame_offset": 14173,
           "stride": 30,
           "evaluation": {
             "failed": false,
-            "norm_return": 0.97334,
-            "body_position_rmse_m": 0.02475,
+            "norm_return": 0.92038,
+            "body_position_rmse_m": 0.08667,
             "first_failure_seconds": null,
-            "max_termination_margin": 0.3865,
-            "survived_steps": 280,
-            "full_reference_steps": 280
+            "max_termination_margin": 0.7938,
+            "survived_steps": 493,
+            "full_reference_steps": 493
           }
         },
         {
-          "name": "jumping_rope_001__A438",
-          "label": "跳绳",
-          "category": "旋转与跳跃",
-          "category_en": "Spins & jumps",
-          "frames": 284,
-          "duration": 5.68,
-          "frame_offset": 3333,
+          "name": "m_cheering_stadium_002__A041",
+          "label": "体育场欢呼",
+          "category": "运动与对抗",
+          "category_en": "Sports",
+          "frames": 513,
+          "duration": 10.26,
+          "frame_offset": 14667,
           "stride": 30,
           "evaluation": {
             "failed": false,
-            "norm_return": 0.96734,
-            "body_position_rmse_m": 0.01873,
+            "norm_return": 0.94271,
+            "body_position_rmse_m": 0.0169,
             "first_failure_seconds": null,
-            "max_termination_margin": 0.1978,
-            "survived_steps": 283,
-            "full_reference_steps": 283
-          }
-        },
-        {
-          "name": "skipping_R_001__A360_M",
-          "label": "轻跳",
-          "category": "旋转与跳跃",
-          "category_en": "Spins & jumps",
-          "frames": 381,
-          "duration": 7.62,
-          "frame_offset": 3617,
-          "stride": 30,
-          "evaluation": {
-            "failed": false,
-            "norm_return": 0.7644,
-            "body_position_rmse_m": 0.05971,
-            "first_failure_seconds": null,
-            "max_termination_margin": 0.403,
-            "survived_steps": 380,
-            "full_reference_steps": 380
-          }
-        }
-      ]
-    },
-    {
-      "name": "地面动作与起身",
-      "name_en": "Floor & stand-ups",
-      "clips": [
-        {
-          "name": "faint_stand_up_lying_R_001__A492",
-          "label": "倒地后站起",
-          "category": "地面动作与起身",
-          "category_en": "Floor & stand-ups",
-          "frames": 670,
-          "duration": 13.4,
-          "frame_offset": 3998,
-          "stride": 30,
-          "evaluation": {
-            "failed": true,
-            "norm_return": 0.08384,
-            "body_position_rmse_m": 0.07569,
-            "first_failure_seconds": 1.3,
-            "max_termination_margin": 1.0,
-            "survived_steps": 65,
-            "full_reference_steps": 669
-          }
-        },
-        {
-          "name": "stand_up_lying_R_002__A475",
-          "label": "仰卧起身",
-          "category": "地面动作与起身",
-          "category_en": "Floor & stand-ups",
-          "frames": 436,
-          "duration": 8.72,
-          "frame_offset": 4668,
-          "stride": 30,
-          "evaluation": {
-            "failed": true,
-            "norm_return": 0.48156,
-            "body_position_rmse_m": 0.07098,
-            "first_failure_seconds": 4.74,
-            "max_termination_margin": 1.0,
-            "survived_steps": 237,
-            "full_reference_steps": 435
-          }
-        },
-        {
-          "name": "stand_up_lying_stomach_R_002__A472",
-          "label": "俯卧起身",
-          "category": "地面动作与起身",
-          "category_en": "Floor & stand-ups",
-          "frames": 389,
-          "duration": 7.78,
-          "frame_offset": 5104,
-          "stride": 30,
-          "evaluation": {
-            "failed": true,
-            "norm_return": 0.34288,
-            "body_position_rmse_m": 0.13743,
-            "first_failure_seconds": 3.68,
-            "max_termination_margin": 1.0,
-            "survived_steps": 184,
-            "full_reference_steps": 388
-          }
-        },
-        {
-          "name": "stand_up_lying_side_R_002__A472",
-          "label": "侧卧起身",
-          "category": "地面动作与起身",
-          "category_en": "Floor & stand-ups",
-          "frames": 349,
-          "duration": 6.98,
-          "frame_offset": 5493,
-          "stride": 30,
-          "evaluation": {
-            "failed": true,
-            "norm_return": 0.29251,
-            "body_position_rmse_m": 0.16225,
-            "first_failure_seconds": 3.62,
-            "max_termination_margin": 1.0,
-            "survived_steps": 181,
-            "full_reference_steps": 348
-          }
-        },
-        {
-          "name": "crossed_legs_R_001__A432",
-          "label": "盘腿坐",
-          "category": "地面动作与起身",
-          "category_en": "Floor & stand-ups",
-          "frames": 650,
-          "duration": 13.0,
-          "frame_offset": 5842,
-          "stride": 30,
-          "evaluation": {
-            "failed": true,
-            "norm_return": 0.07929,
-            "body_position_rmse_m": 0.11533,
-            "first_failure_seconds": 1.22,
-            "max_termination_margin": 1.0,
-            "survived_steps": 61,
-            "full_reference_steps": 649
-          }
-        },
-        {
-          "name": "dozing_cross_legged_R_001__A428",
-          "label": "盘腿打盹",
-          "category": "地面动作与起身",
-          "category_en": "Floor & stand-ups",
-          "frames": 815,
-          "duration": 16.3,
-          "frame_offset": 6492,
-          "stride": 30,
-          "evaluation": {
-            "failed": true,
-            "norm_return": 0.11315,
-            "body_position_rmse_m": 0.09867,
-            "first_failure_seconds": 2.2,
-            "max_termination_margin": 1.0,
-            "survived_steps": 110,
-            "full_reference_steps": 814
-          }
-        },
-        {
-          "name": "fetal_position_R_001__A429_M",
-          "label": "蜷缩姿势",
-          "category": "地面动作与起身",
-          "category_en": "Floor & stand-ups",
-          "frames": 629,
-          "duration": 12.58,
-          "frame_offset": 7307,
-          "stride": 30,
-          "evaluation": {
-            "failed": true,
-            "norm_return": 0.09151,
-            "body_position_rmse_m": 0.14596,
-            "first_failure_seconds": 1.34,
-            "max_termination_margin": 1.0,
-            "survived_steps": 67,
-            "full_reference_steps": 628
-          }
-        },
-        {
-          "name": "push_up_loop_001__A359",
-          "label": "俯卧撑",
-          "category": "地面动作与起身",
-          "category_en": "Floor & stand-ups",
-          "frames": 422,
-          "duration": 8.44,
-          "frame_offset": 7936,
-          "stride": 30,
-          "evaluation": {
-            "failed": false,
-            "norm_return": 0.9448,
-            "body_position_rmse_m": 0.05787,
-            "first_failure_seconds": null,
-            "max_termination_margin": 0.3545,
-            "survived_steps": 421,
-            "full_reference_steps": 421
-          }
-        },
-        {
-          "name": "elbow_plank_003__A360",
-          "label": "肘撑平板",
-          "category": "地面动作与起身",
-          "category_en": "Floor & stand-ups",
-          "frames": 477,
-          "duration": 9.54,
-          "frame_offset": 8358,
-          "stride": 30,
-          "evaluation": {
-            "failed": false,
-            "norm_return": 0.93936,
-            "body_position_rmse_m": 0.05354,
-            "first_failure_seconds": null,
-            "max_termination_margin": 0.3217,
-            "survived_steps": 476,
-            "full_reference_steps": 476
-          }
-        },
-        {
-          "name": "kneeling_start_003__A186",
-          "label": "跪姿",
-          "category": "地面动作与起身",
-          "category_en": "Floor & stand-ups",
-          "frames": 400,
-          "duration": 8.0,
-          "frame_offset": 8835,
-          "stride": 30,
-          "evaluation": {
-            "failed": false,
-            "norm_return": 0.89009,
-            "body_position_rmse_m": 0.15484,
-            "first_failure_seconds": null,
-            "max_termination_margin": 0.8161,
-            "survived_steps": 399,
-            "full_reference_steps": 399
+            "max_termination_margin": 0.0632,
+            "survived_steps": 512,
+            "full_reference_steps": 512
           }
         }
       ]
@@ -703,203 +450,456 @@
       ]
     },
     {
-      "name": "运动与对抗",
-      "name_en": "Sports",
+      "name": "旋转与跳跃",
+      "name_en": "Spins & jumps",
       "clips": [
         {
-          "name": "scissor_kick_R_002__A362",
-          "label": "剪刀踢",
-          "category": "运动与对抗",
-          "category_en": "Sports",
-          "frames": 232,
-          "duration": 4.64,
-          "frame_offset": 13420,
+          "name": "fancy_spin_R_001__A431",
+          "label": "花式旋转",
+          "category": "旋转与跳跃",
+          "category_en": "Spins & jumps",
+          "frames": 343,
+          "duration": 6.86,
+          "frame_offset": 2147,
           "stride": 30,
           "evaluation": {
             "failed": false,
-            "norm_return": 0.89488,
-            "body_position_rmse_m": 0.03953,
+            "norm_return": 0.87821,
+            "body_position_rmse_m": 0.01892,
             "first_failure_seconds": null,
-            "max_termination_margin": 0.2924,
-            "survived_steps": 231,
-            "full_reference_steps": 231
+            "max_termination_margin": 0.0842,
+            "survived_steps": 342,
+            "full_reference_steps": 342
           }
         },
         {
-          "name": "shadow_boxing_R_001__A362",
-          "label": "空击拳",
-          "category": "运动与对抗",
-          "category_en": "Sports",
-          "frames": 521,
-          "duration": 10.42,
-          "frame_offset": 13652,
+          "name": "turn_jump_360_002__A054_M",
+          "label": "转体跳 360°",
+          "category": "旋转与跳跃",
+          "category_en": "Spins & jumps",
+          "frames": 299,
+          "duration": 5.98,
+          "frame_offset": 2490,
           "stride": 30,
           "evaluation": {
             "failed": false,
-            "norm_return": 0.80123,
-            "body_position_rmse_m": 0.03759,
+            "norm_return": 0.78385,
+            "body_position_rmse_m": 0.02697,
             "first_failure_seconds": null,
-            "max_termination_margin": 0.3979,
-            "survived_steps": 520,
-            "full_reference_steps": 520
+            "max_termination_margin": 0.2514,
+            "survived_steps": 298,
+            "full_reference_steps": 298
           }
         },
         {
-          "name": "squat_001__A362",
-          "label": "深蹲",
-          "category": "运动与对抗",
-          "category_en": "Sports",
-          "frames": 494,
-          "duration": 9.88,
-          "frame_offset": 14173,
+          "name": "jump_001__A036",
+          "label": "原地起跳",
+          "category": "旋转与跳跃",
+          "category_en": "Spins & jumps",
+          "frames": 281,
+          "duration": 5.62,
+          "frame_offset": 3052,
           "stride": 30,
           "evaluation": {
             "failed": false,
-            "norm_return": 0.92038,
-            "body_position_rmse_m": 0.08667,
+            "norm_return": 0.97334,
+            "body_position_rmse_m": 0.02475,
             "first_failure_seconds": null,
-            "max_termination_margin": 0.7938,
-            "survived_steps": 493,
-            "full_reference_steps": 493
+            "max_termination_margin": 0.3865,
+            "survived_steps": 280,
+            "full_reference_steps": 280
           }
         },
         {
-          "name": "m_cheering_stadium_002__A041",
-          "label": "体育场欢呼",
-          "category": "运动与对抗",
-          "category_en": "Sports",
-          "frames": 513,
-          "duration": 10.26,
-          "frame_offset": 14667,
+          "name": "jumping_rope_001__A438",
+          "label": "跳绳",
+          "category": "旋转与跳跃",
+          "category_en": "Spins & jumps",
+          "frames": 284,
+          "duration": 5.68,
+          "frame_offset": 3333,
           "stride": 30,
           "evaluation": {
             "failed": false,
-            "norm_return": 0.94271,
-            "body_position_rmse_m": 0.0169,
+            "norm_return": 0.96734,
+            "body_position_rmse_m": 0.01873,
             "first_failure_seconds": null,
-            "max_termination_margin": 0.0632,
-            "survived_steps": 512,
-            "full_reference_steps": 512
+            "max_termination_margin": 0.1978,
+            "survived_steps": 283,
+            "full_reference_steps": 283
+          }
+        },
+        {
+          "name": "skipping_R_001__A360_M",
+          "label": "轻跳",
+          "category": "旋转与跳跃",
+          "category_en": "Spins & jumps",
+          "frames": 381,
+          "duration": 7.62,
+          "frame_offset": 3617,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.7644,
+            "body_position_rmse_m": 0.05971,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.403,
+            "survived_steps": 380,
+            "full_reference_steps": 380
           }
         }
       ]
     },
     {
-      "name": "行走与跑动",
-      "name_en": "Everyday",
+      "name": "地面动作与起身",
+      "name_en": "Floor & stand-ups",
       "clips": [
         {
-          "name": "walk_forward_stop_002__A041",
-          "label": "行走并停下",
-          "category": "行走与跑动",
-          "category_en": "Everyday",
-          "frames": 594,
-          "duration": 11.88,
-          "frame_offset": 15180,
+          "name": "push_up_loop_001__A359",
+          "label": "俯卧撑",
+          "category": "地面动作与起身",
+          "category_en": "Floor & stand-ups",
+          "frames": 422,
+          "duration": 8.44,
+          "frame_offset": 7936,
           "stride": 30,
           "evaluation": {
             "failed": false,
-            "norm_return": 0.89198,
-            "body_position_rmse_m": 0.01601,
+            "norm_return": 0.9448,
+            "body_position_rmse_m": 0.05787,
             "first_failure_seconds": null,
-            "max_termination_margin": 0.1454,
-            "survived_steps": 593,
-            "full_reference_steps": 593
+            "max_termination_margin": 0.3545,
+            "survived_steps": 421,
+            "full_reference_steps": 421
           }
         },
         {
-          "name": "walk_hands_on_back_loop_001__A182",
-          "label": "背手行走",
-          "category": "行走与跑动",
-          "category_en": "Everyday",
-          "frames": 306,
-          "duration": 6.12,
-          "frame_offset": 15774,
+          "name": "elbow_plank_003__A360",
+          "label": "肘撑平板",
+          "category": "地面动作与起身",
+          "category_en": "Floor & stand-ups",
+          "frames": 477,
+          "duration": 9.54,
+          "frame_offset": 8358,
           "stride": 30,
           "evaluation": {
             "failed": false,
-            "norm_return": 0.79284,
-            "body_position_rmse_m": 0.02374,
+            "norm_return": 0.93936,
+            "body_position_rmse_m": 0.05354,
             "first_failure_seconds": null,
-            "max_termination_margin": 0.1079,
-            "survived_steps": 305,
-            "full_reference_steps": 305
+            "max_termination_margin": 0.3217,
+            "survived_steps": 476,
+            "full_reference_steps": 476
           }
         },
         {
-          "name": "jog_ff_loop_180_R_001__A050",
-          "label": "慢跑",
-          "category": "行走与跑动",
-          "category_en": "Everyday",
-          "frames": 407,
-          "duration": 8.14,
-          "frame_offset": 16080,
+          "name": "kneeling_start_003__A186",
+          "label": "跪姿",
+          "category": "地面动作与起身",
+          "category_en": "Floor & stand-ups",
+          "frames": 400,
+          "duration": 8.0,
+          "frame_offset": 8835,
           "stride": 30,
           "evaluation": {
             "failed": false,
-            "norm_return": 0.80841,
-            "body_position_rmse_m": 0.0249,
+            "norm_return": 0.89009,
+            "body_position_rmse_m": 0.15484,
             "first_failure_seconds": null,
-            "max_termination_margin": 0.1249,
-            "survived_steps": 406,
-            "full_reference_steps": 406
+            "max_termination_margin": 0.8161,
+            "survived_steps": 399,
+            "full_reference_steps": 399
+          }
+        }
+      ]
+    },
+    {
+      "name": "失败动作",
+      "name_en": "Failed",
+      "clips": [
+        {
+          "name": "flip_360_002__A304",
+          "label": "前空翻 360°",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 416,
+          "duration": 8.32,
+          "frame_offset": 0,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.21082,
+            "body_position_rmse_m": 0.0868,
+            "first_failure_seconds": 2.18,
+            "max_termination_margin": 1.0,
+            "survived_steps": 109,
+            "full_reference_steps": 415
           }
         },
         {
-          "name": "run_start_180_R_001__A328",
-          "label": "转身起跑",
-          "category": "行走与跑动",
-          "category_en": "Everyday",
-          "frames": 184,
-          "duration": 3.68,
-          "frame_offset": 16487,
+          "name": "flip_360_hero_landing_001__A304",
+          "label": "前空翻 360° · 英雄落地",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 428,
+          "duration": 8.56,
+          "frame_offset": 416,
           "stride": 30,
           "evaluation": {
-            "failed": false,
-            "norm_return": 0.76833,
-            "body_position_rmse_m": 0.03802,
-            "first_failure_seconds": null,
-            "max_termination_margin": 0.2154,
-            "survived_steps": 183,
-            "full_reference_steps": 183
+            "failed": true,
+            "norm_return": 0.52353,
+            "body_position_rmse_m": 0.05558,
+            "first_failure_seconds": 4.96,
+            "max_termination_margin": 1.0,
+            "survived_steps": 248,
+            "full_reference_steps": 427
           }
         },
         {
-          "name": "turn_run_360_R_003__A332_M",
-          "label": "转体跑 360°",
-          "category": "行走与跑动",
-          "category_en": "Everyday",
-          "frames": 156,
-          "duration": 3.12,
-          "frame_offset": 16671,
+          "name": "flip_180_R_001__A304",
+          "label": "前空翻 180°",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 280,
+          "duration": 5.6,
+          "frame_offset": 844,
           "stride": 30,
           "evaluation": {
-            "failed": false,
-            "norm_return": 0.51794,
-            "body_position_rmse_m": 0.04431,
-            "first_failure_seconds": null,
-            "max_termination_margin": 0.2175,
-            "survived_steps": 155,
-            "full_reference_steps": 155
+            "failed": true,
+            "norm_return": 0.27477,
+            "body_position_rmse_m": 0.07785,
+            "first_failure_seconds": 2.56,
+            "max_termination_margin": 1.0,
+            "survived_steps": 128,
+            "full_reference_steps": 279
           }
         },
         {
-          "name": "titan_run_R_001__A529",
-          "label": "Titan 跑",
-          "category": "行走与跑动",
-          "category_en": "Everyday",
-          "frames": 192,
-          "duration": 3.84,
-          "frame_offset": 16827,
+          "name": "flip_090_002__A304",
+          "label": "前空翻 90°",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 316,
+          "duration": 6.32,
+          "frame_offset": 1124,
           "stride": 30,
           "evaluation": {
-            "failed": false,
-            "norm_return": 0.68379,
-            "body_position_rmse_m": 0.03097,
-            "first_failure_seconds": null,
-            "max_termination_margin": 0.1596,
-            "survived_steps": 191,
-            "full_reference_steps": 191
+            "failed": true,
+            "norm_return": 0.22486,
+            "body_position_rmse_m": 0.09084,
+            "first_failure_seconds": 2.22,
+            "max_termination_margin": 1.0,
+            "survived_steps": 111,
+            "full_reference_steps": 315
+          }
+        },
+        {
+          "name": "fire_in_the_hole_180_R_002__A474",
+          "label": "Fire in the hole 180°",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 221,
+          "duration": 4.42,
+          "frame_offset": 1440,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.22999,
+            "body_position_rmse_m": 0.15692,
+            "first_failure_seconds": 1.3,
+            "max_termination_margin": 1.0,
+            "survived_steps": 65,
+            "full_reference_steps": 220
+          }
+        },
+        {
+          "name": "fire_in_the_hole_270_R_001__A474",
+          "label": "Fire in the hole 270°",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 221,
+          "duration": 4.42,
+          "frame_offset": 1661,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.12974,
+            "body_position_rmse_m": 0.11948,
+            "first_failure_seconds": 0.68,
+            "max_termination_margin": 1.0,
+            "survived_steps": 34,
+            "full_reference_steps": 220
+          }
+        },
+        {
+          "name": "fire_in_the_hole_360_R_003__A475",
+          "label": "Fire in the hole 360°",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 265,
+          "duration": 5.3,
+          "frame_offset": 1882,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.3681,
+            "body_position_rmse_m": 0.06341,
+            "first_failure_seconds": 2.14,
+            "max_termination_margin": 1.0,
+            "survived_steps": 107,
+            "full_reference_steps": 264
+          }
+        },
+        {
+          "name": "broad_jump_002__A359",
+          "label": "双脚立定跳远",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 263,
+          "duration": 5.26,
+          "frame_offset": 2789,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.46232,
+            "body_position_rmse_m": 0.12038,
+            "first_failure_seconds": 3.24,
+            "max_termination_margin": 1.0,
+            "survived_steps": 162,
+            "full_reference_steps": 262
+          }
+        },
+        {
+          "name": "faint_stand_up_lying_R_001__A492",
+          "label": "倒地后站起",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 670,
+          "duration": 13.4,
+          "frame_offset": 3998,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.08384,
+            "body_position_rmse_m": 0.07569,
+            "first_failure_seconds": 1.3,
+            "max_termination_margin": 1.0,
+            "survived_steps": 65,
+            "full_reference_steps": 669
+          }
+        },
+        {
+          "name": "stand_up_lying_R_002__A475",
+          "label": "仰卧起身",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 436,
+          "duration": 8.72,
+          "frame_offset": 4668,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.48156,
+            "body_position_rmse_m": 0.07098,
+            "first_failure_seconds": 4.74,
+            "max_termination_margin": 1.0,
+            "survived_steps": 237,
+            "full_reference_steps": 435
+          }
+        },
+        {
+          "name": "stand_up_lying_stomach_R_002__A472",
+          "label": "俯卧起身",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 389,
+          "duration": 7.78,
+          "frame_offset": 5104,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.34288,
+            "body_position_rmse_m": 0.13743,
+            "first_failure_seconds": 3.68,
+            "max_termination_margin": 1.0,
+            "survived_steps": 184,
+            "full_reference_steps": 388
+          }
+        },
+        {
+          "name": "stand_up_lying_side_R_002__A472",
+          "label": "侧卧起身",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 349,
+          "duration": 6.98,
+          "frame_offset": 5493,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.29251,
+            "body_position_rmse_m": 0.16225,
+            "first_failure_seconds": 3.62,
+            "max_termination_margin": 1.0,
+            "survived_steps": 181,
+            "full_reference_steps": 348
+          }
+        },
+        {
+          "name": "crossed_legs_R_001__A432",
+          "label": "盘腿坐",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 650,
+          "duration": 13.0,
+          "frame_offset": 5842,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.07929,
+            "body_position_rmse_m": 0.11533,
+            "first_failure_seconds": 1.22,
+            "max_termination_margin": 1.0,
+            "survived_steps": 61,
+            "full_reference_steps": 649
+          }
+        },
+        {
+          "name": "dozing_cross_legged_R_001__A428",
+          "label": "盘腿打盹",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 815,
+          "duration": 16.3,
+          "frame_offset": 6492,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.11315,
+            "body_position_rmse_m": 0.09867,
+            "first_failure_seconds": 2.2,
+            "max_termination_margin": 1.0,
+            "survived_steps": 110,
+            "full_reference_steps": 814
+          }
+        },
+        {
+          "name": "fetal_position_R_001__A429_M",
+          "label": "蜷缩姿势",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 629,
+          "duration": 12.58,
+          "frame_offset": 7307,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.09151,
+            "body_position_rmse_m": 0.14596,
+            "first_failure_seconds": 1.34,
+            "max_termination_margin": 1.0,
+            "survived_steps": 67,
+            "full_reference_steps": 628
           }
         }
       ]

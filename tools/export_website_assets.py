@@ -35,7 +35,7 @@ OUT_DIR = ROOT / "website/assets"
 CONTROL_FPS = 50
 STATE_WIDTH = 62
 WEB_STRIDE = 30  # root xyz, root quaternion xyzw, 22 hinge angles, visual ground-clearance lift
-GROUND_CLEARANCE_EPS_M = 0.002
+GROUND_CLEARANCE_EPS_M = 0.005
 
 # The six groups and motion names mirror the curated MimicNow browser demo.  Every name
 # exists in BONES-SEED; labels are translated for the Chinese Q1 page.
@@ -400,24 +400,50 @@ def export_motions(library: dict, evaluation: dict | None, out_dir: Path,
     (out_dir / "q1_motions.bin").write_bytes(blob)
 
     per_clip = evaluation.get("per_clip_precise", {}) if evaluation else {}
+    category_priority = {
+        "行走与跑动": 0,
+        "运动与对抗": 1,
+        "舞蹈": 2,
+        "旋转与跳跃": 3,
+        "地面动作与起身": 4,
+        "翻腾与落地": 5,
+    }
     categories = []
+    failed_showcase = []
+
+    def showcase_row(name, label, group_name, group_en, rec):
+        clip = by_name[name]
+        return {
+            "name": name,
+            "label": label,
+            "category": group_name,
+            "category_en": group_en,
+            "frames": int(clip["resampled_frames"]),
+            "duration": round(clip["resampled_frames"] * 0.02, 2),
+            "frame_offset": offsets[name]["frame_offset"],
+            "stride": WEB_STRIDE,
+            "evaluation": rec,
+        }
+
     for group_name, group_en, clips in SHOWCASE:
         rows = []
         for name, label in clips:
-            clip = by_name[name]
             rec = eval_record(per_clip, name) if evaluation else None
-            rows.append({
-                "name": name,
-                "label": label,
-                "category": group_name,
-                "category_en": group_en,
-                "frames": int(clip["resampled_frames"]),
-                "duration": round(clip["resampled_frames"] * 0.02, 2),
-                "frame_offset": offsets[name]["frame_offset"],
-                "stride": WEB_STRIDE,
-                "evaluation": rec,
-            })
-        categories.append({"name": group_name, "name_en": group_en, "clips": rows})
+            row = showcase_row(name, label, group_name, group_en, rec)
+            # Main browser: every successful showcase clip comes first.  Failed
+            # showcase clips are retained and appended as one final section below.
+            if evaluation is not None and rec and rec["failed"]:
+                failed_showcase.append(row)
+                continue
+            rows.append(row)
+        if rows:
+            categories.append({"name": group_name, "name_en": group_en, "clips": rows})
+    categories.sort(key=lambda item: category_priority.get(item["name"], 99))
+    if failed_showcase:
+        for row in failed_showcase:
+            row["category"] = "失败动作"
+            row["category_en"] = "Failed"
+        categories.append({"name": "失败动作", "name_en": "Failed", "clips": failed_showcase})
 
     failure_rows = []
     for f in failures:
@@ -513,6 +539,9 @@ def main():
         "model_geoms": len(model_meta["geoms"]),
         "model_bytes": model_bytes,
         "showcase_clips": sum(len(c["clips"]) for c in demo["categories"]),
+        "showcase_failures": sum(
+            1 for x in demo["failures"] if x.get("failure_source") == "showcase"
+        ),
         "failure_clips": len(demo["failures"]),
         "motion_bytes": motion_bytes,
         "failure_group_pending": demo["failure_group_pending"],

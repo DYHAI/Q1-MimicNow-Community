@@ -19,6 +19,7 @@ let clipByName = new Map();
 let failureByName = new Map();
 let orderedClips = [];
 let currentSource = 'showcase';
+let showcaseCount = 0;
 
 const state = {
   ready: false,
@@ -342,10 +343,12 @@ function flattenDemo() {
   clipByName.clear();
   failureByName.clear();
   orderedClips = [];
+  showcaseCount = 0;
   for (const category of demoData.categories) {
     for (const clip of category.clips) {
       clipByName.set(clip.name, clip);
       orderedClips.push(clip);
+      showcaseCount++;
     }
   }
   for (const clip of demoData.failures) {
@@ -422,8 +425,8 @@ function rebuildMotionUi() {
     list.append(empty);
   }
   $('motion-count').textContent = terms.length
-    ? `${shown} / ${orderedClips.length}`
-    : `${orderedClips.length} 段`;
+    ? `${shown} / ${showcaseCount}`
+    : `${showcaseCount} 段`;
   syncActiveButtons();
 }
 
