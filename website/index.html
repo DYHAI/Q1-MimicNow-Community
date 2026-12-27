@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Q1 MimicNow：在浏览器中查看启元 Q1 的 BONES-SEED 重定向动作，以及完整 129,514 段动作库的真实评测结果。">
+  <title>Q1 MimicNow · 动作与评测</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/noto-sans-sc/wght.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+<div id="app">
+  <canvas id="view" aria-label="Q1 人形机器人三维动作视图"></canvas>
+
+  <header class="brand panel">
+    <div class="brand-mark" aria-hidden="true">Q1</div>
+    <div class="brand-copy">
+      <div class="title">Q1 MimicNow <span id="status-pill" class="status-pill pending">EVAL</span></div>
+      <div class="sub">Q1 · 22 DoF · BONES-SEED 重定向 · WebGL 动作浏览器</div>
+    </div>
+  </header>
+
+  <aside id="side" class="panel" aria-label="动作与显示设置">
+    <button id="side-close" class="icon-btn only-mobile" aria-label="关闭设置">✕</button>
+
+    <section class="motion">
+      <div class="section-head">
+        <h2>动作</h2>
+        <span id="motion-count" class="count">—</span>
+      </div>
+      <input id="filter" type="search" placeholder="搜索动作名  /" autocomplete="off" spellcheck="false">
+
+      <label class="select-label" for="clip-select">下拉选择动作</label>
+      <div class="select-wrap">
+        <select id="clip-select" aria-label="选择动作"></select>
+      </div>
+
+      <div id="clips" class="clip-scroll" role="listbox" aria-label="动作类别"></div>
+
+      <details id="failure-group" class="failure-box">
+        <summary>
+          <span>
+            <b id="failure-title">失败动作</b>
+            <small id="failure-note">等待全库评测</small>
+          </span>
+          <span id="failure-count" class="failure-badge">—</span>
+        </summary>
+        <div class="failure-body">
+          <label class="select-label" id="failure-select-label" for="failure-select">下拉查看失败动作</label>
+          <div class="select-wrap failure-select">
+            <select id="failure-select" aria-label="选择失败动作"></select>
+          </div>
+          <div id="failed-clips" class="failed-list" role="listbox" aria-label="失败动作列表"></div>
+        </div>
+      </details>
+    </section>
+
+    <details class="group" id="grp-sim" open>
+      <summary><h2>显示与播放</h2></summary>
+      <label class="toggle">
+        <input type="checkbox" id="opt-ghost" checked>
+        <span class="switch"></span>
+        <span class="toggle-text">动作残影</span>
+        <kbd>G</kbd>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="opt-loop" checked>
+        <span class="switch"></span>
+        <span class="toggle-text">循环播放</span>
+        <kbd>L</kbd>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="opt-follow" checked>
+        <span class="switch"></span>
+        <span class="toggle-text">镜头跟随</span>
+        <kbd>F</kbd>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="opt-rotate">
+        <span class="switch"></span>
+        <span class="toggle-text">自动环绕</span>
+        <kbd>A</kbd>
+      </label>
+      <div class="slider">
+        <div class="slider-head"><span>播放速度</span><output id="out-speed">1.00×</output></div>
+        <input type="range" id="opt-speed" min="0.25" max="2" step="0.05" value="1">
+      </div>
+    </details>
+
+    <details class="group" id="grp-eval" open>
+      <summary><h2>全库评测</h2></summary>
+      <div id="eval-summary" class="eval-summary">
+        <div class="eval-placeholder">正在读取评测结果…</div>
+      </div>
+    </details>
+
+    <details class="group hints" id="grp-hints">
+      <summary><h2>操作帮助</h2></summary>
+      <p>拖动空白处旋转视角，右键平移，滚轮缩放。</p>
+      <p><kbd>Space</kbd> 播放 / 暂停 · <kbd>R</kbd> 重播 · <kbd>N</kbd> / <kbd>B</kbd> 下一段 / 上一段 · <kbd>/</kbd> 搜索。</p>
+      <p class="about">三维视图播放 Q1 参考轨迹；底部的终止 Margin、成功/失败与 RMSE 来自仿真策略的全库评测。</p>
+      <p class="about" id="about"></p>
+    </details>
+  </aside>
+
+  <button id="side-open" class="panel only-mobile" aria-label="打开动作与设置">动作与设置</button>
+
+  <div id="dock" class="panel">
+    <button id="btn-play" class="icon-btn primary" aria-label="暂停" title="播放 / 暂停（Space）">
+      <svg viewBox="0 0 24 24" class="i-pause"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+    </button>
+    <button id="btn-restart" class="icon-btn" aria-label="重播" title="重播（R）">
+      <svg viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 4v5.5h5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="clipinfo">
+      <div class="clipname-row">
+        <div class="clipname" id="clip-name">正在加载…</div>
+        <span id="clip-outcome" class="outcome neutral">待评测</span>
+      </div>
+      <div class="progress"><div id="clip-progress"></div></div>
+      <div class="cliptime">
+        <span id="clip-time">0.00 / 0.00 s</span>
+        <span id="clip-phase"></span>
+      </div>
+    </div>
+    <div class="meter" title="完整评测中每个动作的最大终止 margin；大于 1 即判定失败。">
+      <div class="meter-head"><span>终止 Margin</span><output id="margin-val">—</output></div>
+      <div class="meter-bar"><div id="margin-fill"></div><div class="meter-limit"></div></div>
+      <div class="meter-foot"><span id="fall-state">等待评测</span><span id="rmse-val"></span></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div id="loading" class="panel" role="status" aria-live="polite">
+    <div class="loading-logo">Q1</div>
+    <div class="loading-title">Q1 MimicNow</div>
+    <div class="loading-sub" id="load-sub">正在加载 Q1 模型与动作数据</div>
+    <div class="loading-bar"><div id="load-bar"></div></div>
+    <div class="loading-text" id="load-text">准备中…</div>
+    <button class="retry" id="load-retry" type="button" hidden>重新加载</button>
+  </div>
+</div>
+<script src="app.js" type="module"></script>
+</body>
+</html>

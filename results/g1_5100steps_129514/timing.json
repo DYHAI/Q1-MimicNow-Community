@@ -1,0 +1,26 @@
+{
+  "checkpoint_path": "/home/ding/main/Program/MimicNow/runs/seed0_5100steps/final.pt",
+  "policy_source": "ema half-life 150",
+  "process_to_checkpoint_s": 4361.207285633078,
+  "checkpoint_s": 0.0781964031048119,
+  "deadline_s": 12000.0,
+  "deadline_met": true,
+  "seed": 0,
+  "iteration": 5100,
+  "sim_steps": 55356480,
+  "phase_timings": {
+    "initial_collection": 7.284452846972272,
+    "simulator_collection_reset_observation": 720.6938703947235,
+    "replay_windows": 596.909773533931,
+    "world_model_forward_backward_optimizer": 27.49787888606079,
+    "replay_starts_history": 141.2979388893582,
+    "actor_graph_forward_backward_clip": 453.4615619862452,
+    "actor_optimizer_finite_gate": 148.43845058977604,
+    "critic_features_targets_optimizer": 1190.7914635094348,
+    "actor_and_critic": 1940.5871858799364
+  },
+  "t0_s": 485.29411764705884,
+  "t1_s": 520.5882352941177,
+  "peak_torch_allocated_bytes": 11090003968,
+  "phase_accounting": "CPU enqueue wall times; subphases overlap their parents."
+}

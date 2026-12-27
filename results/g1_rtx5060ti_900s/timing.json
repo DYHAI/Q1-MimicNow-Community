@@ -1,0 +1,26 @@
+{
+  "checkpoint_path": "/home/ding/main/Program/MimicNow/runs/seed0_rtx5060ti/final.pt",
+  "policy_source": "ema half-life 150",
+  "process_to_checkpoint_s": 893.032417563023,
+  "checkpoint_s": 0.08315438707359135,
+  "deadline_s": 900.0,
+  "deadline_met": true,
+  "seed": 0,
+  "iteration": 772,
+  "sim_steps": 8614080,
+  "phase_timings": {
+    "initial_collection": 7.2212678550276905,
+    "simulator_collection_reset_observation": 114.4373126423452,
+    "replay_windows": 166.06955686723813,
+    "world_model_forward_backward_optimizer": 13.710798507323489,
+    "replay_starts_history": 14.100383571349084,
+    "actor_graph_forward_backward_clip": 55.72949869045988,
+    "actor_optimizer_finite_gate": 16.312495125224814,
+    "critic_features_targets_optimizer": 353.37695052009076,
+    "actor_and_critic": 440.2053070247639
+  },
+  "t0_s": null,
+  "t1_s": 745.3760232729837,
+  "peak_torch_allocated_bytes": 11083329536,
+  "phase_accounting": "CPU enqueue wall times; subphases overlap their parents."
+}

@@ -1,0 +1,17 @@
+{
+  "robot": "g1",
+  "iterations": 5100,
+  "environment_steps": 55356480,
+  "training_wall_seconds": 4361.207285633078,
+  "evaluation_wall_seconds": 746.3960747180972,
+  "evaluated_clips": 129514,
+  "n_failed": 0,
+  "norm_return": 0.9534265744980114,
+  "mean_body_position_rmse_m": 0.02902250832073808,
+  "n_margin_over_0p8": 0,
+  "n_margin_over_0p9": 0,
+  "evaluation_width": 4096,
+  "vector_steps": 16080,
+  "checkpoint": "weights/g1_5100steps_129514.pt",
+  "checkpoint_sha256": "886b7c3fbe803b59efae5f921b67392a7dc29fd40ac45949db42d3a5f9da034d"
+}
