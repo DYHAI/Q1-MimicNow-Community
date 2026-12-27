@@ -229,7 +229,7 @@ def eval_record(per_clip: dict, name: str):
     }
 
 
-def select_failures(evaluation: dict, curated_names: list[str]):
+def select_failures(evaluation: dict, curated_names: list[str], limit: int = 50):
     """Choose showcase failures first, then a varied set of real failures."""
     per_clip = evaluation.get("per_clip_precise", {})
     chosen = []
@@ -253,7 +253,7 @@ def select_failures(evaluation: dict, curated_names: list[str]):
             rec = eval_record(per_clip, name)
             if rec and rec["failed"]:
                 showcase_failed.append((name, label))
-    for name, label in showcase_failed[:6]:
+    for name, label in showcase_failed:
         add(name, label, "showcase")
 
     # Add failures that start after the policy has had to do some real tracking, so the
@@ -280,17 +280,17 @@ def select_failures(evaluation: dict, curated_names: list[str]):
             continue
         add(name, None, "full_library")
         used_families.add(fam)
-        if len(chosen) >= 12:
+        if len(chosen) >= limit:
             break
     for _, name, _ in candidates:
-        if len(chosen) >= 12:
+        if len(chosen) >= limit:
             break
         add(name, None, "full_library")
     for name, label in showcase_failed:
-        if len(chosen) >= 12:
+        if len(chosen) >= limit:
             break
         add(name, label, "showcase")
-    return chosen[:12]
+    return chosen[:limit]
 
 
 CURATED_ORDER = [
@@ -313,15 +313,15 @@ def export_motions(library: dict, evaluation: dict | None, out_dir: Path,
         failures = select_failures(evaluation, curated_names)
         for row in failures:
             row["protocol"] = "standard"
-        if stress_evaluation is not None and len(failures) < 12:
+        if stress_evaluation is not None and len(failures) < 50:
             existing = {row["name"] for row in failures}
-            for row in select_failures(stress_evaluation, curated_names):
+            for row in select_failures(stress_evaluation, curated_names, 50):
                 if row["name"] in existing:
                     continue
                 row["protocol"] = "stress"
                 failures.append(row)
                 existing.add(row["name"])
-                if len(failures) >= 12:
+                if len(failures) >= 50:
                     break
         pending = False
     else:
@@ -456,7 +456,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--library", default=str(MOTION_DIR / "library.json"))
     p.add_argument("--evaluation", help="full_evaluation.json from scripts/evaluate.py")
-    p.add_argument("--stress-evaluation", help="Optional stress-test evaluation used when standard failures < 12")
+    p.add_argument("--stress-evaluation", help="Optional stress-test evaluation used when standard failures < 50")
     p.add_argument("--output-dir", default=str(OUT_DIR))
     args = p.parse_args()
 

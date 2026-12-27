@@ -47,7 +47,7 @@ action noise).  The standard full-library result is always kept separate in the 
 ## Interaction
 
 - Search or use the drop-down to choose among the 44 showcase clips in six categories.
-- The separate failure drop-down expands 12 real failures from the full-library evaluation
+- The separate failure drop-down expands 50 real failures from the full-library evaluation
   in the current build.
 - Drag to orbit, right-drag to pan, scroll to zoom.
 - `Space`: play/pause, `R`: restart, `N`/`B`: next/previous clip, `G`: motion trail,
