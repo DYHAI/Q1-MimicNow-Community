@@ -614,6 +614,2398 @@
       ]
     },
     {
+      "name": "更多行走运动",
+      "name_en": "行走运动",
+      "clips": [
+        {
+          "name": "idle_loop_001__A021",
+          "label": "idle loop",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 225,
+          "duration": 4.5,
+          "frame_offset": 37010,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99205,
+            "body_position_rmse_m": 0.00997,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0047,
+            "survived_steps": 224,
+            "full_reference_steps": 224
+          }
+        },
+        {
+          "name": "step_rotate_idle_000_002__A026",
+          "label": "idle turn 000 L",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 261,
+          "duration": 5.22,
+          "frame_offset": 37235,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98862,
+            "body_position_rmse_m": 0.01087,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.001,
+            "survived_steps": 260,
+            "full_reference_steps": 260
+          }
+        },
+        {
+          "name": "walk_backward_stop_001__A036",
+          "label": "walk ff stop 000 L",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 261,
+          "duration": 5.22,
+          "frame_offset": 37496,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98811,
+            "body_position_rmse_m": 0.01062,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0011,
+            "survived_steps": 260,
+            "full_reference_steps": 260
+          }
+        },
+        {
+          "name": "jog_backward_start_002__A021",
+          "label": "jog ff start 000",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 253,
+          "duration": 5.06,
+          "frame_offset": 37757,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98746,
+            "body_position_rmse_m": 0.01351,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.009,
+            "survived_steps": 252,
+            "full_reference_steps": 252
+          }
+        },
+        {
+          "name": "change_idle_right_to_idle_002__A044",
+          "label": "idle right to idle",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 252,
+          "duration": 5.04,
+          "frame_offset": 38010,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98753,
+            "body_position_rmse_m": 0.0094,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0134,
+            "survived_steps": 251,
+            "full_reference_steps": 251
+          }
+        },
+        {
+          "name": "change_idle_left_to_idle_003__A044",
+          "label": "idle left to idle",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 279,
+          "duration": 5.58,
+          "frame_offset": 38262,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99138,
+            "body_position_rmse_m": 0.00936,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0106,
+            "survived_steps": 278,
+            "full_reference_steps": 278
+          }
+        },
+        {
+          "name": "idle_hands_on_back_start_003__A065",
+          "label": "idle hands on back start",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 257,
+          "duration": 5.14,
+          "frame_offset": 38541,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98573,
+            "body_position_rmse_m": 0.00987,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0018,
+            "survived_steps": 256,
+            "full_reference_steps": 256
+          }
+        },
+        {
+          "name": "injured_R_leg_idle_to_idle_right_001__A070",
+          "label": "injured leg idle to idle right",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 253,
+          "duration": 5.06,
+          "frame_offset": 38798,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98631,
+            "body_position_rmse_m": 0.01356,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0154,
+            "survived_steps": 252,
+            "full_reference_steps": 252
+          }
+        },
+        {
+          "name": "change_idle_to_idle_left_004__A033",
+          "label": "idle to idle left L",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 277,
+          "duration": 5.54,
+          "frame_offset": 39051,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98876,
+            "body_position_rmse_m": 0.0093,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0122,
+            "survived_steps": 276,
+            "full_reference_steps": 276
+          }
+        },
+        {
+          "name": "jog_arc_cw_loop_004__A095",
+          "label": "jog arc cw start",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 219,
+          "duration": 4.38,
+          "frame_offset": 39328,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98819,
+            "body_position_rmse_m": 0.01084,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0025,
+            "survived_steps": 218,
+            "full_reference_steps": 218
+          }
+        },
+        {
+          "name": "hurry_idle_right_to_hurry_idle_003__A147",
+          "label": "hurry idle right to hurry idle",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 246,
+          "duration": 4.92,
+          "frame_offset": 39547,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98481,
+            "body_position_rmse_m": 0.01162,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0216,
+            "survived_steps": 245,
+            "full_reference_steps": 245
+          }
+        },
+        {
+          "name": "idle_to_idle_right_R_001__A237",
+          "label": "idle to idle right",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 275,
+          "duration": 5.5,
+          "frame_offset": 39793,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98661,
+            "body_position_rmse_m": 0.00815,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0137,
+            "survived_steps": 274,
+            "full_reference_steps": 274
+          }
+        },
+        {
+          "name": "jump_sideway_135_001__A040",
+          "label": "jump ff 135",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 229,
+          "duration": 4.58,
+          "frame_offset": 40068,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98594,
+            "body_position_rmse_m": 0.014,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0155,
+            "survived_steps": 228,
+            "full_reference_steps": 228
+          }
+        },
+        {
+          "name": "kneeling_loop_003__A123",
+          "label": "kneeling loop",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 253,
+          "duration": 5.06,
+          "frame_offset": 40297,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98124,
+            "body_position_rmse_m": 0.01358,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0007,
+            "survived_steps": 252,
+            "full_reference_steps": 252
+          }
+        },
+        {
+          "name": "jump_left_004__A026",
+          "label": "jump ff 090",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 246,
+          "duration": 4.92,
+          "frame_offset": 40550,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.9811,
+            "body_position_rmse_m": 0.01292,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.001,
+            "survived_steps": 245,
+            "full_reference_steps": 245
+          }
+        },
+        {
+          "name": "idle_hands_on_back_stop_002__A257",
+          "label": "idle hands on back stop",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 250,
+          "duration": 5.0,
+          "frame_offset": 40796,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.97916,
+            "body_position_rmse_m": 0.01423,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0011,
+            "survived_steps": 249,
+            "full_reference_steps": 249
+          }
+        },
+        {
+          "name": "idle_hands_on_back_loop_004__A065",
+          "label": "idle hands on back loop",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 238,
+          "duration": 4.76,
+          "frame_offset": 41046,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98093,
+            "body_position_rmse_m": 0.01097,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0052,
+            "survived_steps": 237,
+            "full_reference_steps": 237
+          }
+        },
+        {
+          "name": "walk_sideway_045_loop_003__A025",
+          "label": "walk ff start 135 L",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 288,
+          "duration": 5.76,
+          "frame_offset": 41284,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98482,
+            "body_position_rmse_m": 0.01184,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0032,
+            "survived_steps": 287,
+            "full_reference_steps": 287
+          }
+        },
+        {
+          "name": "walk_sideway_090_loop_001__A022",
+          "label": "walk ff loop 090 L",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 272,
+          "duration": 5.44,
+          "frame_offset": 41572,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98427,
+            "body_position_rmse_m": 0.01128,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0211,
+            "survived_steps": 271,
+            "full_reference_steps": 271
+          }
+        },
+        {
+          "name": "h_b_w_stand_270_loop_002__A341",
+          "label": "h b w stand 270 loop",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 197,
+          "duration": 3.94,
+          "frame_offset": 41844,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98526,
+            "body_position_rmse_m": 0.00842,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0004,
+            "survived_steps": 196,
+            "full_reference_steps": 196
+          }
+        },
+        {
+          "name": "jump_ff_360_R_004__A408",
+          "label": "jump ff 360",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 192,
+          "duration": 3.84,
+          "frame_offset": 42041,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98598,
+            "body_position_rmse_m": 0.01148,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0004,
+            "survived_steps": 191,
+            "full_reference_steps": 191
+          }
+        },
+        {
+          "name": "inj_right_leg_idle_loop_max_002__A075",
+          "label": "injured leg idle max",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 344,
+          "duration": 6.88,
+          "frame_offset": 42233,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99277,
+            "body_position_rmse_m": 0.0083,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0099,
+            "survived_steps": 343,
+            "full_reference_steps": 343
+          }
+        },
+        {
+          "name": "h_b_w_crouch_270_loop_002__A550",
+          "label": "h b w crouch 270 loop",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 274,
+          "duration": 5.48,
+          "frame_offset": 42577,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98281,
+            "body_position_rmse_m": 0.01391,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0232,
+            "survived_steps": 273,
+            "full_reference_steps": 273
+          }
+        },
+        {
+          "name": "inj_right_leg_walk_180_R_002__A075",
+          "label": "injured leg idle",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 353,
+          "duration": 7.06,
+          "frame_offset": 42851,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99321,
+            "body_position_rmse_m": 0.00965,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0054,
+            "survived_steps": 352,
+            "full_reference_steps": 352
+          }
+        },
+        {
+          "name": "injured_R_leg_idle_right_to_idle_R_004__A233",
+          "label": "injured leg idle right to idle",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 269,
+          "duration": 5.38,
+          "frame_offset": 43204,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98029,
+            "body_position_rmse_m": 0.0113,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0159,
+            "survived_steps": 268,
+            "full_reference_steps": 268
+          }
+        },
+        {
+          "name": "hurry_idle_loop_003__A146",
+          "label": "hurry idle",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 330,
+          "duration": 6.6,
+          "frame_offset": 43473,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98802,
+            "body_position_rmse_m": 0.00978,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0026,
+            "survived_steps": 329,
+            "full_reference_steps": 329
+          }
+        },
+        {
+          "name": "walk_backward_start_003__A030",
+          "label": "walk ff start 000 L",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 162,
+          "duration": 3.24,
+          "frame_offset": 43803,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98868,
+            "body_position_rmse_m": 0.00708,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0008,
+            "survived_steps": 161,
+            "full_reference_steps": 161
+          }
+        },
+        {
+          "name": "injured_R_leg_idle_right_R_002__A334",
+          "label": "injured leg idle right",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 327,
+          "duration": 6.54,
+          "frame_offset": 43965,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.9873,
+            "body_position_rmse_m": 0.01244,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0044,
+            "survived_steps": 326,
+            "full_reference_steps": 326
+          }
+        },
+        {
+          "name": "injured_torso_idle_right_to_idle_R_001__A229",
+          "label": "injured torso idle right to idle",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 265,
+          "duration": 5.3,
+          "frame_offset": 44292,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.97951,
+            "body_position_rmse_m": 0.01489,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0236,
+            "survived_steps": 264,
+            "full_reference_steps": 264
+          }
+        },
+        {
+          "name": "injured_torso_idle_to_idle_right_R_003__A229",
+          "label": "injured torso idle to idle right",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 250,
+          "duration": 5.0,
+          "frame_offset": 44557,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.97752,
+            "body_position_rmse_m": 0.01826,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0284,
+            "survived_steps": 249,
+            "full_reference_steps": 249
+          }
+        },
+        {
+          "name": "turn_start_walk_0090_003__A021",
+          "label": "turn walk 090 L",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 140,
+          "duration": 2.8,
+          "frame_offset": 44807,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99183,
+            "body_position_rmse_m": 0.00967,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0018,
+            "survived_steps": 139,
+            "full_reference_steps": 139
+          }
+        },
+        {
+          "name": "injured_torso_idle_right_R_002__A231",
+          "label": "injured torso idle right",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 323,
+          "duration": 6.46,
+          "frame_offset": 44947,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98537,
+            "body_position_rmse_m": 0.01835,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0026,
+            "survived_steps": 322,
+            "full_reference_steps": 322
+          }
+        },
+        {
+          "name": "hurry_idle_to_hurry_idle_right_R_003__A191",
+          "label": "hurry idle to hurry idle right",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 271,
+          "duration": 5.42,
+          "frame_offset": 45270,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.97995,
+            "body_position_rmse_m": 0.01497,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0298,
+            "survived_steps": 270,
+            "full_reference_steps": 270
+          }
+        },
+        {
+          "name": "neutral_idle_loop_002__A091",
+          "label": "neutral idle",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 361,
+          "duration": 7.22,
+          "frame_offset": 45541,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98989,
+            "body_position_rmse_m": 0.00909,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0022,
+            "survived_steps": 360,
+            "full_reference_steps": 360
+          }
+        },
+        {
+          "name": "neutral_idle_turn_360_002__A073",
+          "label": "neutral idle turn 360",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 111,
+          "duration": 2.22,
+          "frame_offset": 45902,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98878,
+            "body_position_rmse_m": 0.00861,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0014,
+            "survived_steps": 110,
+            "full_reference_steps": 110
+          }
+        },
+        {
+          "name": "body_check_001__A353",
+          "label": "body check",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 339,
+          "duration": 6.78,
+          "frame_offset": 46013,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.9808,
+            "body_position_rmse_m": 0.01201,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.002,
+            "survived_steps": 338,
+            "full_reference_steps": 338
+          }
+        },
+        {
+          "name": "inj_torso_idle_loop_001__A073",
+          "label": "injured torso idle loop",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 371,
+          "duration": 7.42,
+          "frame_offset": 46352,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98548,
+            "body_position_rmse_m": 0.01187,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0014,
+            "survived_steps": 370,
+            "full_reference_steps": 370
+          }
+        },
+        {
+          "name": "idle_right_R_003__A255",
+          "label": "idle right",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 408,
+          "duration": 8.16,
+          "frame_offset": 46723,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98861,
+            "body_position_rmse_m": 0.01413,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.003,
+            "survived_steps": 407,
+            "full_reference_steps": 407
+          }
+        },
+        {
+          "name": "crouch_idle_003__A246",
+          "label": "crouch idle",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 371,
+          "duration": 7.42,
+          "frame_offset": 47131,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.9835,
+            "body_position_rmse_m": 0.01073,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0206,
+            "survived_steps": 370,
+            "full_reference_steps": 370
+          }
+        },
+        {
+          "name": "wall_leaning_idle_270_R_003__A289",
+          "label": "wall leaning idle 270",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 454,
+          "duration": 9.08,
+          "frame_offset": 47502,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99431,
+            "body_position_rmse_m": 0.00635,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0025,
+            "survived_steps": 453,
+            "full_reference_steps": 453
+          }
+        },
+        {
+          "name": "jog_ff_start_180_R_004__A072",
+          "label": "jog ff stop 180",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 104,
+          "duration": 2.08,
+          "frame_offset": 47956,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98369,
+            "body_position_rmse_m": 0.00999,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0009,
+            "survived_steps": 103,
+            "full_reference_steps": 103
+          }
+        },
+        {
+          "name": "dancing_routine_2_001__A021",
+          "label": "dancing routine opt 2",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 391,
+          "duration": 7.82,
+          "frame_offset": 48060,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98475,
+            "body_position_rmse_m": 0.01271,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0282,
+            "survived_steps": 390,
+            "full_reference_steps": 390
+          }
+        },
+        {
+          "name": "postmortem_convulsions_start_R_002__A469",
+          "label": "postmortem convulsions start",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 237,
+          "duration": 4.74,
+          "frame_offset": 48451,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.9681,
+            "body_position_rmse_m": 0.02147,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0624,
+            "survived_steps": 236,
+            "full_reference_steps": 236
+          }
+        },
+        {
+          "name": "hurry_idle_right_R_001__A327",
+          "label": "hurry idle right",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 446,
+          "duration": 8.92,
+          "frame_offset": 48688,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99019,
+            "body_position_rmse_m": 0.01282,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0053,
+            "survived_steps": 445,
+            "full_reference_steps": 445
+          }
+        },
+        {
+          "name": "inj_torso_idle_loop_max_003__A080",
+          "label": "injured torso idle max",
+          "category": "更多行走运动",
+          "category_en": "More motions",
+          "frames": 415,
+          "duration": 8.3,
+          "frame_offset": 49134,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98466,
+            "body_position_rmse_m": 0.01587,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0068,
+            "survived_steps": 414,
+            "full_reference_steps": 414
+          }
+        }
+      ]
+    },
+    {
+      "name": "更多舞蹈",
+      "name_en": "舞蹈",
+      "clips": [
+        {
+          "name": "dance_basic_first_entry_position_R_002__A307",
+          "label": "dance basic first entry position",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 232,
+          "duration": 4.64,
+          "frame_offset": 52894,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98595,
+            "body_position_rmse_m": 0.01245,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0119,
+            "survived_steps": 231,
+            "full_reference_steps": 231
+          }
+        },
+        {
+          "name": "dance_basic_second_entry_position_R_001__A307",
+          "label": "dance basic second entry position",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 230,
+          "duration": 4.6,
+          "frame_offset": 53126,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98604,
+            "body_position_rmse_m": 0.01068,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0143,
+            "survived_steps": 229,
+            "full_reference_steps": 229
+          }
+        },
+        {
+          "name": "head_banger_004__A467",
+          "label": "dance head banger",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 273,
+          "duration": 5.46,
+          "frame_offset": 53356,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98493,
+            "body_position_rmse_m": 0.01189,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0208,
+            "survived_steps": 272,
+            "full_reference_steps": 272
+          }
+        },
+        {
+          "name": "dance_basic_fourth_entry_position_R_002__A310",
+          "label": "dance basic fourth entry position",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 251,
+          "duration": 5.02,
+          "frame_offset": 53629,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98061,
+            "body_position_rmse_m": 0.01394,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0417,
+            "survived_steps": 250,
+            "full_reference_steps": 250
+          }
+        },
+        {
+          "name": "dance_basic_third_entry_position_R_004__A310",
+          "label": "dance basic third entry position",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 252,
+          "duration": 5.04,
+          "frame_offset": 53880,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.9752,
+            "body_position_rmse_m": 0.01696,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0473,
+            "survived_steps": 251,
+            "full_reference_steps": 251
+          }
+        },
+        {
+          "name": "dance_basic_head_accent_sides_R_fast_001__A306",
+          "label": "dance basic head accent sides fast",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 251,
+          "duration": 5.02,
+          "frame_offset": 54132,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.97055,
+            "body_position_rmse_m": 0.01586,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0679,
+            "survived_steps": 250,
+            "full_reference_steps": 250
+          }
+        },
+        {
+          "name": "dance_basic_head_accent_sides_R_001__A310",
+          "label": "dance basic head accent sides",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 281,
+          "duration": 5.62,
+          "frame_offset": 54383,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.97299,
+            "body_position_rmse_m": 0.0187,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0501,
+            "survived_steps": 280,
+            "full_reference_steps": 280
+          }
+        },
+        {
+          "name": "dance_hiphop_dab_R_fast_001__A317",
+          "label": "dance hiphop dab fast",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 253,
+          "duration": 5.06,
+          "frame_offset": 54664,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.96268,
+            "body_position_rmse_m": 0.01503,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0062,
+            "survived_steps": 252,
+            "full_reference_steps": 252
+          }
+        },
+        {
+          "name": "dance_hiphop_dab_R_002__A311",
+          "label": "dance hiphop dab",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 258,
+          "duration": 5.16,
+          "frame_offset": 54917,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.9669,
+            "body_position_rmse_m": 0.01366,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0446,
+            "survived_steps": 257,
+            "full_reference_steps": 257
+          }
+        },
+        {
+          "name": "dance_wavy_t_003__A464",
+          "label": "dance wavy t",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 373,
+          "duration": 7.46,
+          "frame_offset": 55175,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.97282,
+            "body_position_rmse_m": 0.01401,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.008,
+            "survived_steps": 372,
+            "full_reference_steps": 372
+          }
+        },
+        {
+          "name": "dance_waddle_away_002__A467",
+          "label": "dance waddle away",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 338,
+          "duration": 6.76,
+          "frame_offset": 55548,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.96839,
+            "body_position_rmse_m": 0.01236,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.025,
+            "survived_steps": 337,
+            "full_reference_steps": 337
+          }
+        },
+        {
+          "name": "dance_basic_head_accent_R_002__A308",
+          "label": "dance basic head accent",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 206,
+          "duration": 4.12,
+          "frame_offset": 55886,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.96489,
+            "body_position_rmse_m": 0.01621,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0665,
+            "survived_steps": 205,
+            "full_reference_steps": 205
+          }
+        },
+        {
+          "name": "dance_hiphop_woah_R_003__A312",
+          "label": "dance hiphop woah",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 294,
+          "duration": 5.88,
+          "frame_offset": 56092,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.95542,
+            "body_position_rmse_m": 0.01375,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0088,
+            "survived_steps": 293,
+            "full_reference_steps": 293
+          }
+        },
+        {
+          "name": "dance_basic_head_accent_R_fast_001__A309",
+          "label": "dance basic head accent fast",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 331,
+          "duration": 6.62,
+          "frame_offset": 56386,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.96931,
+            "body_position_rmse_m": 0.01402,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0956,
+            "survived_steps": 330,
+            "full_reference_steps": 330
+          }
+        },
+        {
+          "name": "dance_retro_disco_finger_horizontal_R_001__A309",
+          "label": "dance retro disco finger horizontal",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 251,
+          "duration": 5.02,
+          "frame_offset": 56717,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.95709,
+            "body_position_rmse_m": 0.01849,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.1076,
+            "survived_steps": 250,
+            "full_reference_steps": 250
+          }
+        },
+        {
+          "name": "dance_retro_disco_finger_down_up_R_fast_001__A313",
+          "label": "dance retro disco finger down up fast",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 176,
+          "duration": 3.52,
+          "frame_offset": 56968,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.9608,
+            "body_position_rmse_m": 0.01486,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.06,
+            "survived_steps": 175,
+            "full_reference_steps": 175
+          }
+        },
+        {
+          "name": "dance_retro_disco_finger_up_down_R_fast_003__A313",
+          "label": "dance retro disco finger up down fast",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 193,
+          "duration": 3.86,
+          "frame_offset": 57144,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.95776,
+            "body_position_rmse_m": 0.01559,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.071,
+            "survived_steps": 192,
+            "full_reference_steps": 192
+          }
+        },
+        {
+          "name": "dance_hiphop_roof_top_slides_R_001__A313",
+          "label": "dance hiphop roof top slides",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 281,
+          "duration": 5.62,
+          "frame_offset": 57337,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.95,
+            "body_position_rmse_m": 0.01479,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0465,
+            "survived_steps": 280,
+            "full_reference_steps": 280
+          }
+        },
+        {
+          "name": "dance_retro_disco_finger_up_down_R_002__A310",
+          "label": "dance retro disco finger up down",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 249,
+          "duration": 4.98,
+          "frame_offset": 57618,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.95754,
+            "body_position_rmse_m": 0.01921,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.1583,
+            "survived_steps": 248,
+            "full_reference_steps": 248
+          }
+        },
+        {
+          "name": "dance_wavy_worm_001__A467",
+          "label": "dance wavy worm",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 230,
+          "duration": 4.6,
+          "frame_offset": 57867,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.94029,
+            "body_position_rmse_m": 0.0166,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0249,
+            "survived_steps": 229,
+            "full_reference_steps": 229
+          }
+        },
+        {
+          "name": "dance_hiphop_roof_top_slides_R_fast_001__A319",
+          "label": "dance hiphop roof top slides fast",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 241,
+          "duration": 4.82,
+          "frame_offset": 58097,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.94726,
+            "body_position_rmse_m": 0.01762,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.1009,
+            "survived_steps": 240,
+            "full_reference_steps": 240
+          }
+        },
+        {
+          "name": "dance_retro_disco_finger_down_up_R_002__A309",
+          "label": "dance retro disco finger down up",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 207,
+          "duration": 4.14,
+          "frame_offset": 58338,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.95156,
+            "body_position_rmse_m": 0.01902,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.1067,
+            "survived_steps": 206,
+            "full_reference_steps": 206
+          }
+        },
+        {
+          "name": "dance_retro_disco_finger_hips_variation_R_003__A306",
+          "label": "dance retro disco finger hips variation",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 319,
+          "duration": 6.38,
+          "frame_offset": 58545,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.94473,
+            "body_position_rmse_m": 0.02733,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0378,
+            "survived_steps": 318,
+            "full_reference_steps": 318
+          }
+        },
+        {
+          "name": "dance_hiphop_smerf_R_003__A313",
+          "label": "dance hiphop smerf",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 303,
+          "duration": 6.06,
+          "frame_offset": 58864,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.9547,
+            "body_position_rmse_m": 0.01989,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.1435,
+            "survived_steps": 302,
+            "full_reference_steps": 302
+          }
+        },
+        {
+          "name": "dance_latino_salsa_step_sides_R_fast_002__A311",
+          "label": "dance latino salsa step sides fast",
+          "category": "更多舞蹈",
+          "category_en": "More motions",
+          "frames": 274,
+          "duration": 5.48,
+          "frame_offset": 59167,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.93997,
+            "body_position_rmse_m": 0.0189,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0609,
+            "survived_steps": 273,
+            "full_reference_steps": 273
+          }
+        }
+      ]
+    },
+    {
+      "name": "更多体育对抗",
+      "name_en": "体育对抗",
+      "clips": [
+        {
+          "name": "fishing_standing_start_R_001__A500",
+          "label": "fishing standing start",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 369,
+          "duration": 7.38,
+          "frame_offset": 69379,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98372,
+            "body_position_rmse_m": 0.01238,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0244,
+            "survived_steps": 368,
+            "full_reference_steps": 368
+          }
+        },
+        {
+          "name": "body_stretch_V001_002__A260",
+          "label": "body stretch opt 1",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 326,
+          "duration": 6.52,
+          "frame_offset": 69748,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.95963,
+            "body_position_rmse_m": 0.03172,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0396,
+            "survived_steps": 325,
+            "full_reference_steps": 325
+          }
+        },
+        {
+          "name": "exercise_2_001__A041",
+          "label": "jog high knees in place",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 300,
+          "duration": 6.0,
+          "frame_offset": 70074,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.95894,
+            "body_position_rmse_m": 0.01462,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0927,
+            "survived_steps": 299,
+            "full_reference_steps": 299
+          }
+        },
+        {
+          "name": "exercise_1_003__A041",
+          "label": "jumping jack",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 235,
+          "duration": 4.7,
+          "frame_offset": 70374,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.96093,
+            "body_position_rmse_m": 0.01694,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.1629,
+            "survived_steps": 234,
+            "full_reference_steps": 234
+          }
+        },
+        {
+          "name": "body_stretch_4_003__A052",
+          "label": "body stretch opt 4",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 331,
+          "duration": 6.62,
+          "frame_offset": 70609,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.95166,
+            "body_position_rmse_m": 0.01405,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0178,
+            "survived_steps": 330,
+            "full_reference_steps": 330
+          }
+        },
+        {
+          "name": "punch_self_face_R_001__A533",
+          "label": "punch self face opt 1",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 227,
+          "duration": 4.54,
+          "frame_offset": 70940,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.94756,
+            "body_position_rmse_m": 0.02008,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0747,
+            "survived_steps": 226,
+            "full_reference_steps": 226
+          }
+        },
+        {
+          "name": "warm_up_wrists_002__A360",
+          "label": "warm up wrists",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 487,
+          "duration": 9.74,
+          "frame_offset": 71167,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.97288,
+            "body_position_rmse_m": 0.01462,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0061,
+            "survived_steps": 486,
+            "full_reference_steps": 486
+          }
+        },
+        {
+          "name": "focus_before_start_R_001__A362",
+          "label": "focus before start",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 495,
+          "duration": 9.9,
+          "frame_offset": 71654,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.97163,
+            "body_position_rmse_m": 0.01279,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0256,
+            "survived_steps": 494,
+            "full_reference_steps": 494
+          }
+        },
+        {
+          "name": "warm_up_chest_001__A359",
+          "label": "warm up chest",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 460,
+          "duration": 9.2,
+          "frame_offset": 72149,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.9596,
+            "body_position_rmse_m": 0.01756,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0127,
+            "survived_steps": 459,
+            "full_reference_steps": 459
+          }
+        },
+        {
+          "name": "body_stretch_3_002__A046",
+          "label": "body stretch opt 3",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 310,
+          "duration": 6.2,
+          "frame_offset": 72609,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.92687,
+            "body_position_rmse_m": 0.04609,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.2092,
+            "survived_steps": 309,
+            "full_reference_steps": 309
+          }
+        },
+        {
+          "name": "one_leg_jumping_R_003__A360",
+          "label": "one leg jumping",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 324,
+          "duration": 6.48,
+          "frame_offset": 72919,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.9338,
+            "body_position_rmse_m": 0.03598,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.2664,
+            "survived_steps": 323,
+            "full_reference_steps": 323
+          }
+        },
+        {
+          "name": "warm_up_arms_001__A362",
+          "label": "warm up arms",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 596,
+          "duration": 11.92,
+          "frame_offset": 73243,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.93907,
+            "body_position_rmse_m": 0.01391,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0052,
+            "survived_steps": 595,
+            "full_reference_steps": 595
+          }
+        },
+        {
+          "name": "warm_up_core_003__A360",
+          "label": "warm up core",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 351,
+          "duration": 7.02,
+          "frame_offset": 73839,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.89294,
+            "body_position_rmse_m": 0.0195,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0316,
+            "survived_steps": 350,
+            "full_reference_steps": 350
+          }
+        },
+        {
+          "name": "body_stretch_2_001__A046",
+          "label": "body stretch opt 2",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 249,
+          "duration": 4.98,
+          "frame_offset": 74190,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.90383,
+            "body_position_rmse_m": 0.07936,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.2622,
+            "survived_steps": 248,
+            "full_reference_steps": 248
+          }
+        },
+        {
+          "name": "small_fish_catch_R_001__A503",
+          "label": "small fish catch",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 485,
+          "duration": 9.7,
+          "frame_offset": 74439,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.93136,
+            "body_position_rmse_m": 0.04712,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.1829,
+            "survived_steps": 484,
+            "full_reference_steps": 484
+          }
+        },
+        {
+          "name": "exercise_3__A030",
+          "label": "scissors jump",
+          "category": "更多体育对抗",
+          "category_en": "More motions",
+          "frames": 482,
+          "duration": 9.64,
+          "frame_offset": 74924,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.93255,
+            "body_position_rmse_m": 0.02704,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.2353,
+            "survived_steps": 481,
+            "full_reference_steps": 481
+          }
+        }
+      ]
+    },
+    {
+      "name": "更多日常动作",
+      "name_en": "日常动作",
+      "clips": [
+        {
+          "name": "eating_apple_R_003__A099",
+          "label": "eating apple",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 252,
+          "duration": 5.04,
+          "frame_offset": 61238,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99007,
+            "body_position_rmse_m": 0.00907,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0015,
+            "survived_steps": 251,
+            "full_reference_steps": 251
+          }
+        },
+        {
+          "name": "drinking_wall_leaning_mug_R_001__A344",
+          "label": "drinking wall leaning mug",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 256,
+          "duration": 5.12,
+          "frame_offset": 61490,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98776,
+            "body_position_rmse_m": 0.01142,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0033,
+            "survived_steps": 255,
+            "full_reference_steps": 255
+          }
+        },
+        {
+          "name": "drinking_standing_mug_R_001__A285",
+          "label": "drinking standing mug",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 238,
+          "duration": 4.76,
+          "frame_offset": 61746,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98643,
+            "body_position_rmse_m": 0.0102,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.004,
+            "survived_steps": 237,
+            "full_reference_steps": 237
+          }
+        },
+        {
+          "name": "lighter_light_cigarette_start_R_002__A459",
+          "label": "lighter light cigarette start",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 266,
+          "duration": 5.32,
+          "frame_offset": 61984,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98473,
+            "body_position_rmse_m": 0.01298,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0058,
+            "survived_steps": 265,
+            "full_reference_steps": 265
+          }
+        },
+        {
+          "name": "injured_R_leg_drinking_standing_mug_R_004__A230",
+          "label": "injured leg drinking standing mug",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 276,
+          "duration": 5.52,
+          "frame_offset": 62250,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.9862,
+            "body_position_rmse_m": 0.01438,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0069,
+            "survived_steps": 275,
+            "full_reference_steps": 275
+          }
+        },
+        {
+          "name": "cellpone_put_away_stand_R_001__A423",
+          "label": "cellphone put away stand",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 216,
+          "duration": 4.32,
+          "frame_offset": 62526,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98679,
+            "body_position_rmse_m": 0.00976,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0016,
+            "survived_steps": 215,
+            "full_reference_steps": 215
+          }
+        },
+        {
+          "name": "drinking_wall_leaning_mug_090_R_002__A290",
+          "label": "drinking wall leaning mug 090",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 318,
+          "duration": 6.36,
+          "frame_offset": 62742,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99232,
+            "body_position_rmse_m": 0.00959,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0046,
+            "survived_steps": 317,
+            "full_reference_steps": 317
+          }
+        },
+        {
+          "name": "drinking_wall_leaning_mug_360_R_005__A289",
+          "label": "drinking wall leaning mug 360",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 325,
+          "duration": 6.5,
+          "frame_offset": 63060,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99006,
+            "body_position_rmse_m": 0.01122,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0044,
+            "survived_steps": 324,
+            "full_reference_steps": 324
+          }
+        },
+        {
+          "name": "lighter_light_cigarette_stop_R_002__A458",
+          "label": "lighter light cigarette stop",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 313,
+          "duration": 6.26,
+          "frame_offset": 63385,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98653,
+            "body_position_rmse_m": 0.00856,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0017,
+            "survived_steps": 312,
+            "full_reference_steps": 312
+          }
+        },
+        {
+          "name": "zippo_light_cigarette_start_R_004__A459",
+          "label": "zippo light cigarette start",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 283,
+          "duration": 5.66,
+          "frame_offset": 63698,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98055,
+            "body_position_rmse_m": 0.01521,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0087,
+            "survived_steps": 282,
+            "full_reference_steps": 282
+          }
+        },
+        {
+          "name": "cellpone_take_out_stand_R_001__A427",
+          "label": "cellphone take out stand",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 172,
+          "duration": 3.44,
+          "frame_offset": 63981,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98516,
+            "body_position_rmse_m": 0.00898,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0034,
+            "survived_steps": 171,
+            "full_reference_steps": 171
+          }
+        },
+        {
+          "name": "cellphone_typing_sequence_one_hand_R_001__A424",
+          "label": "cellphone typing stand one hand idle",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 204,
+          "duration": 4.08,
+          "frame_offset": 64153,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.97912,
+            "body_position_rmse_m": 0.01035,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0131,
+            "survived_steps": 203,
+            "full_reference_steps": 203
+          }
+        },
+        {
+          "name": "frying_pan_R_002__A296",
+          "label": "frying pan",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 381,
+          "duration": 7.62,
+          "frame_offset": 64357,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98984,
+            "body_position_rmse_m": 0.00975,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.004,
+            "survived_steps": 380,
+            "full_reference_steps": 380
+          }
+        },
+        {
+          "name": "operating_fridge_high_out_R_003__A282",
+          "label": "operating fridge high out",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 230,
+          "duration": 4.6,
+          "frame_offset": 64738,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.97059,
+            "body_position_rmse_m": 0.01024,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.002,
+            "survived_steps": 229,
+            "full_reference_steps": 229
+          }
+        },
+        {
+          "name": "operating_fridge_high_in_R_003__A282",
+          "label": "operating fridge high in",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 241,
+          "duration": 4.82,
+          "frame_offset": 64968,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.96828,
+            "body_position_rmse_m": 0.01117,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0025,
+            "survived_steps": 240,
+            "full_reference_steps": 240
+          }
+        },
+        {
+          "name": "zippo_light_cigarette_stop_R_003__A459",
+          "label": "zippo light cigarette stop",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 336,
+          "duration": 6.72,
+          "frame_offset": 65209,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.9792,
+            "body_position_rmse_m": 0.01088,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0021,
+            "survived_steps": 335,
+            "full_reference_steps": 335
+          }
+        },
+        {
+          "name": "drinking_bottle_throw_270_R_001__A548",
+          "label": "drinking bottle throw 270",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 359,
+          "duration": 7.18,
+          "frame_offset": 65545,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98332,
+            "body_position_rmse_m": 0.01086,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0073,
+            "survived_steps": 358,
+            "full_reference_steps": 358
+          }
+        },
+        {
+          "name": "cutting_bread_R_002__A299",
+          "label": "cutting bread",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 350,
+          "duration": 7.0,
+          "frame_offset": 65904,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98084,
+            "body_position_rmse_m": 0.01541,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0072,
+            "survived_steps": 349,
+            "full_reference_steps": 349
+          }
+        },
+        {
+          "name": "cellphone_selfie_stand_R_002__A423",
+          "label": "cellphone selfie stand",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 307,
+          "duration": 6.14,
+          "frame_offset": 66254,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.97318,
+            "body_position_rmse_m": 0.01325,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0121,
+            "survived_steps": 306,
+            "full_reference_steps": 306
+          }
+        },
+        {
+          "name": "eat_icecream_standing_R_001__A458",
+          "label": "eating icecream standing",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 436,
+          "duration": 8.72,
+          "frame_offset": 66561,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99295,
+            "body_position_rmse_m": 0.00767,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0056,
+            "survived_steps": 435,
+            "full_reference_steps": 435
+          }
+        },
+        {
+          "name": "injured_torso_drinking_standing_mug_R_003__A229",
+          "label": "injured torso drinking standing mug",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 336,
+          "duration": 6.72,
+          "frame_offset": 66997,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.97592,
+            "body_position_rmse_m": 0.0161,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0064,
+            "survived_steps": 335,
+            "full_reference_steps": 335
+          }
+        },
+        {
+          "name": "cellphone_selfie_sequence_R_001__A423",
+          "label": "cellphone selfie sequence",
+          "category": "更多日常动作",
+          "category_en": "More motions",
+          "frames": 405,
+          "duration": 8.1,
+          "frame_offset": 67333,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98608,
+            "body_position_rmse_m": 0.01166,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0046,
+            "survived_steps": 404,
+            "full_reference_steps": 404
+          }
+        }
+      ]
+    },
+    {
+      "name": "更多交流互动",
+      "name_en": "交流互动",
+      "clips": [
+        {
+          "name": "tasty_R_001__A143",
+          "label": "tasty",
+          "category": "更多交流互动",
+          "category_en": "More motions",
+          "frames": 254,
+          "duration": 5.08,
+          "frame_offset": 76521,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99266,
+            "body_position_rmse_m": 0.00786,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0013,
+            "survived_steps": 253,
+            "full_reference_steps": 253
+          }
+        },
+        {
+          "name": "fixing_something_003__A071",
+          "label": "fixing something",
+          "category": "更多交流互动",
+          "category_en": "More motions",
+          "frames": 251,
+          "duration": 5.02,
+          "frame_offset": 76775,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98982,
+            "body_position_rmse_m": 0.00944,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0034,
+            "survived_steps": 250,
+            "full_reference_steps": 250
+          }
+        },
+        {
+          "name": "don_t_know_002__A039",
+          "label": "don t know no hands",
+          "category": "更多交流互动",
+          "category_en": "More motions",
+          "frames": 265,
+          "duration": 5.3,
+          "frame_offset": 77026,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99171,
+            "body_position_rmse_m": 0.00887,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0009,
+            "survived_steps": 264,
+            "full_reference_steps": 264
+          }
+        },
+        {
+          "name": "confusion_103__A047",
+          "label": "confusion",
+          "category": "更多交流互动",
+          "category_en": "More motions",
+          "frames": 251,
+          "duration": 5.02,
+          "frame_offset": 77291,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98961,
+            "body_position_rmse_m": 0.01223,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0045,
+            "survived_steps": 250,
+            "full_reference_steps": 250
+          }
+        },
+        {
+          "name": "itching_head_R_002__A060",
+          "label": "itching head",
+          "category": "更多交流互动",
+          "category_en": "More motions",
+          "frames": 261,
+          "duration": 5.22,
+          "frame_offset": 77542,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99058,
+            "body_position_rmse_m": 0.00847,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0028,
+            "survived_steps": 260,
+            "full_reference_steps": 260
+          }
+        },
+        {
+          "name": "itching_left_arm_002__A044",
+          "label": "itching left arm",
+          "category": "更多交流互动",
+          "category_en": "More motions",
+          "frames": 249,
+          "duration": 4.98,
+          "frame_offset": 77803,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98894,
+            "body_position_rmse_m": 0.01047,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0038,
+            "survived_steps": 248,
+            "full_reference_steps": 248
+          }
+        },
+        {
+          "name": "stinky_1_R_003__A099",
+          "label": "stinky 1",
+          "category": "更多交流互动",
+          "category_en": "More motions",
+          "frames": 249,
+          "duration": 4.98,
+          "frame_offset": 78052,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98841,
+            "body_position_rmse_m": 0.0093,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0015,
+            "survived_steps": 248,
+            "full_reference_steps": 248
+          }
+        },
+        {
+          "name": "dusting_hands_003__A237",
+          "label": "dusting hands",
+          "category": "更多交流互动",
+          "category_en": "More motions",
+          "frames": 261,
+          "duration": 5.22,
+          "frame_offset": 78301,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99004,
+            "body_position_rmse_m": 0.00814,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0018,
+            "survived_steps": 260,
+            "full_reference_steps": 260
+          }
+        },
+        {
+          "name": "i_got_this_001__A410",
+          "label": "i got this",
+          "category": "更多交流互动",
+          "category_en": "More motions",
+          "frames": 250,
+          "duration": 5.0,
+          "frame_offset": 78562,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98783,
+            "body_position_rmse_m": 0.00933,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0022,
+            "survived_steps": 249,
+            "full_reference_steps": 249
+          }
+        },
+        {
+          "name": "itching_left_forearm_R_001__A406",
+          "label": "itching left forearm",
+          "category": "更多交流互动",
+          "category_en": "More motions",
+          "frames": 258,
+          "duration": 5.16,
+          "frame_offset": 83122,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98902,
+            "body_position_rmse_m": 0.00963,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0022,
+            "survived_steps": 257,
+            "full_reference_steps": 257
+          }
+        }
+      ]
+    },
+    {
+      "name": "更多游戏交互",
+      "name_en": "游戏交互",
+      "clips": [
+        {
+          "name": "small_light_one_hand_pick_up_front_medium_R_001__A510",
+          "label": "small light one hand pick up front medium",
+          "category": "更多游戏交互",
+          "category_en": "More motions",
+          "frames": 244,
+          "duration": 4.88,
+          "frame_offset": 79949,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98995,
+            "body_position_rmse_m": 0.00854,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0015,
+            "survived_steps": 243,
+            "full_reference_steps": 243
+          }
+        },
+        {
+          "name": "neutral_item_put_away_R_002__A545",
+          "label": "neutral item put away",
+          "category": "更多游戏交互",
+          "category_en": "More motions",
+          "frames": 238,
+          "duration": 4.76,
+          "frame_offset": 80193,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98774,
+            "body_position_rmse_m": 0.00931,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0035,
+            "survived_steps": 237,
+            "full_reference_steps": 237
+          }
+        },
+        {
+          "name": "neutral_item_give_R_002__A542",
+          "label": "neutral item give",
+          "category": "更多游戏交互",
+          "category_en": "More motions",
+          "frames": 254,
+          "duration": 5.08,
+          "frame_offset": 80431,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98534,
+            "body_position_rmse_m": 0.00993,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0011,
+            "survived_steps": 253,
+            "full_reference_steps": 253
+          }
+        },
+        {
+          "name": "small_light_two_hands_pick_up_behind_medium_R_001__A510",
+          "label": "small light two hands pick up front medium",
+          "category": "更多游戏交互",
+          "category_en": "More motions",
+          "frames": 253,
+          "duration": 5.06,
+          "frame_offset": 80685,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98521,
+            "body_position_rmse_m": 0.01105,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0066,
+            "survived_steps": 252,
+            "full_reference_steps": 252
+          }
+        },
+        {
+          "name": "angry_look_270_R_001__A451",
+          "label": "look 180",
+          "category": "更多游戏交互",
+          "category_en": "More motions",
+          "frames": 245,
+          "duration": 4.9,
+          "frame_offset": 81764,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.98853,
+            "body_position_rmse_m": 0.00955,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0046,
+            "survived_steps": 244,
+            "full_reference_steps": 244
+          }
+        },
+        {
+          "name": "lift_crate_loop_003__A142",
+          "label": "lift crate loop",
+          "category": "更多游戏交互",
+          "category_en": "More motions",
+          "frames": 266,
+          "duration": 5.32,
+          "frame_offset": 82009,
+          "stride": 30,
+          "evaluation": {
+            "failed": false,
+            "norm_return": 0.99122,
+            "body_position_rmse_m": 0.01065,
+            "first_failure_seconds": null,
+            "max_termination_margin": 0.0147,
+            "survived_steps": 265,
+            "full_reference_steps": 265
+          }
+        }
+      ]
+    },
+    {
       "name": "失败动作",
       "name_en": "Failed",
       "clips": [
@@ -900,6 +3292,614 @@
             "max_termination_margin": 1.0,
             "survived_steps": 67,
             "full_reference_steps": 628
+          }
+        },
+        {
+          "name": "burning_loop_R_001__A529",
+          "label": "burning loop",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 431,
+          "duration": 8.62,
+          "frame_offset": 49549,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.37736,
+            "body_position_rmse_m": 0.1398,
+            "first_failure_seconds": 5.18,
+            "max_termination_margin": 1.0,
+            "survived_steps": 259,
+            "full_reference_steps": 430
+          }
+        },
+        {
+          "name": "jog_in_place_increasing_speed_back_up_squat_R_001__A493",
+          "label": "jog in place increasing speed back up squat",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 498,
+          "duration": 9.96,
+          "frame_offset": 49980,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.79136,
+            "body_position_rmse_m": 0.04978,
+            "first_failure_seconds": 8.92,
+            "max_termination_margin": 1.0,
+            "survived_steps": 446,
+            "full_reference_steps": 497
+          }
+        },
+        {
+          "name": "jog_arc_cw_start_R_turn_jump_270_R_crawl_idle_R_002__A477",
+          "label": "jog arc cw start turn jump 270 crawl idle",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 594,
+          "duration": 11.88,
+          "frame_offset": 50478,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.34264,
+            "body_position_rmse_m": 0.05059,
+            "first_failure_seconds": 7.2,
+            "max_termination_margin": 1.0,
+            "survived_steps": 360,
+            "full_reference_steps": 593
+          }
+        },
+        {
+          "name": "crouch_ff_stop_360_003__A146",
+          "label": "crouch ff stop 360",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 241,
+          "duration": 4.82,
+          "frame_offset": 51072,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.76932,
+            "body_position_rmse_m": 0.08869,
+            "first_failure_seconds": 4.74,
+            "max_termination_margin": 1.0,
+            "survived_steps": 237,
+            "full_reference_steps": 240
+          }
+        },
+        {
+          "name": "crouch_ff_start_270_002__A146",
+          "label": "crouch ff start 270",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 247,
+          "duration": 4.94,
+          "frame_offset": 51313,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.40366,
+            "body_position_rmse_m": 0.19825,
+            "first_failure_seconds": 4.42,
+            "max_termination_margin": 1.0,
+            "survived_steps": 221,
+            "full_reference_steps": 246
+          }
+        },
+        {
+          "name": "idle_to_crawl_idle_looking_around_up_wave_right_hand_180_R_002__A475",
+          "label": "idle to crawl idle looking around up wave right hand 180",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 569,
+          "duration": 11.38,
+          "frame_offset": 29686,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.30673,
+            "body_position_rmse_m": 0.16693,
+            "first_failure_seconds": 4.24,
+            "max_termination_margin": 1.0,
+            "survived_steps": 212,
+            "full_reference_steps": 568
+          }
+        },
+        {
+          "name": "crouch_ff_start_360_002__A146",
+          "label": "crouch ff start 360",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 258,
+          "duration": 5.16,
+          "frame_offset": 51560,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.35612,
+            "body_position_rmse_m": 0.22806,
+            "first_failure_seconds": 3.94,
+            "max_termination_margin": 1.0,
+            "survived_steps": 197,
+            "full_reference_steps": 257
+          }
+        },
+        {
+          "name": "mohak_idle_start_101__A124",
+          "label": "idle to on all fours idle",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 305,
+          "duration": 6.1,
+          "frame_offset": 51818,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.47768,
+            "body_position_rmse_m": 0.08105,
+            "first_failure_seconds": 3.14,
+            "max_termination_margin": 1.0,
+            "survived_steps": 157,
+            "full_reference_steps": 304
+          }
+        },
+        {
+          "name": "run_fall_R_001__A533",
+          "label": "run fall",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 283,
+          "duration": 5.66,
+          "frame_offset": 52123,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.2632,
+            "body_position_rmse_m": 0.1018,
+            "first_failure_seconds": 2.64,
+            "max_termination_margin": 1.0,
+            "survived_steps": 132,
+            "full_reference_steps": 282
+          }
+        },
+        {
+          "name": "toxic_gas_death_stomach_R_001__A470",
+          "label": "toxic gas death stomach",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 488,
+          "duration": 9.76,
+          "frame_offset": 52406,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.18425,
+            "body_position_rmse_m": 0.16557,
+            "first_failure_seconds": 2.78,
+            "max_termination_margin": 1.0,
+            "survived_steps": 139,
+            "full_reference_steps": 487
+          }
+        },
+        {
+          "name": "dance_vouge_the_duck_walk_variation_180_R_fast_001__A319",
+          "label": "dance vogue the duck walk variation 180 fast",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 350,
+          "duration": 7.0,
+          "frame_offset": 59441,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.57356,
+            "body_position_rmse_m": 0.13278,
+            "first_failure_seconds": 4.84,
+            "max_termination_margin": 1.0,
+            "survived_steps": 242,
+            "full_reference_steps": 349
+          }
+        },
+        {
+          "name": "dance_vouge_the_duck_walk_180_R_002__A324",
+          "label": "dance vogue the duck walk 180",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 372,
+          "duration": 7.44,
+          "frame_offset": 59791,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.559,
+            "body_position_rmse_m": 0.12925,
+            "first_failure_seconds": 4.74,
+            "max_termination_margin": 1.0,
+            "survived_steps": 237,
+            "full_reference_steps": 371
+          }
+        },
+        {
+          "name": "dance_hiphop_knock_heel_R_fast_001__A317",
+          "label": "dance hiphop locking sequence down fast",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 352,
+          "duration": 7.04,
+          "frame_offset": 60163,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.52905,
+            "body_position_rmse_m": 0.07392,
+            "first_failure_seconds": 4.38,
+            "max_termination_margin": 1.0,
+            "survived_steps": 219,
+            "full_reference_steps": 351
+          }
+        },
+        {
+          "name": "dance_vouge_go_up_4_step_R_003__A318",
+          "label": "dance vogue go up 4 step",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 350,
+          "duration": 7.0,
+          "frame_offset": 60515,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.54893,
+            "body_position_rmse_m": 0.04614,
+            "first_failure_seconds": 4.06,
+            "max_termination_margin": 1.0,
+            "survived_steps": 203,
+            "full_reference_steps": 349
+          }
+        },
+        {
+          "name": "dance_vouge_go_down_chest_R_001__A316",
+          "label": "dance vogue go down chest",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 373,
+          "duration": 7.46,
+          "frame_offset": 60865,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.48634,
+            "body_position_rmse_m": 0.05526,
+            "first_failure_seconds": 3.86,
+            "max_termination_margin": 1.0,
+            "survived_steps": 193,
+            "full_reference_steps": 372
+          }
+        },
+        {
+          "name": "baby_full_diaper_pick_up_R_001__A463",
+          "label": "baby full diaper pick up",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 591,
+          "duration": 11.82,
+          "frame_offset": 67738,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.33252,
+            "body_position_rmse_m": 0.08465,
+            "first_failure_seconds": 4.2,
+            "max_termination_margin": 1.0,
+            "survived_steps": 210,
+            "full_reference_steps": 590
+          }
+        },
+        {
+          "name": "operating_fridge_low_out_R_002__A286",
+          "label": "operating fridge low out",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 419,
+          "duration": 8.38,
+          "frame_offset": 22634,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.42709,
+            "body_position_rmse_m": 0.07978,
+            "first_failure_seconds": 3.96,
+            "max_termination_margin": 1.0,
+            "survived_steps": 198,
+            "full_reference_steps": 418
+          }
+        },
+        {
+          "name": "operating_fridge_low_in_R_102__A286",
+          "label": "operating fridge low in",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 504,
+          "duration": 10.08,
+          "frame_offset": 23053,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.32841,
+            "body_position_rmse_m": 0.10892,
+            "first_failure_seconds": 3.88,
+            "max_termination_margin": 1.0,
+            "survived_steps": 194,
+            "full_reference_steps": 503
+          }
+        },
+        {
+          "name": "crouch_operating_cupboard_low_out_R_002__A285",
+          "label": "crouch operating cupboard low out",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 476,
+          "duration": 9.52,
+          "frame_offset": 68329,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.2082,
+            "body_position_rmse_m": 0.11392,
+            "first_failure_seconds": 2.14,
+            "max_termination_margin": 1.0,
+            "survived_steps": 107,
+            "full_reference_steps": 475
+          }
+        },
+        {
+          "name": "crouch_cupboard_low_out_high_loot_R_002__A283",
+          "label": "crouch cupboard low out mid loot",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 574,
+          "duration": 11.48,
+          "frame_offset": 68805,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.10299,
+            "body_position_rmse_m": 0.1116,
+            "first_failure_seconds": 1.32,
+            "max_termination_margin": 1.0,
+            "survived_steps": 66,
+            "full_reference_steps": 573
+          }
+        },
+        {
+          "name": "inchworm_003__A359",
+          "label": "inchworm",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 399,
+          "duration": 7.98,
+          "frame_offset": 75406,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.35696,
+            "body_position_rmse_m": 0.31076,
+            "first_failure_seconds": 5.14,
+            "max_termination_margin": 1.0,
+            "survived_steps": 257,
+            "full_reference_steps": 398
+          }
+        },
+        {
+          "name": "frog_jump_003__A360",
+          "label": "frog jump",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 590,
+          "duration": 11.8,
+          "frame_offset": 34692,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.24808,
+            "body_position_rmse_m": 0.16131,
+            "first_failure_seconds": 4.26,
+            "max_termination_margin": 1.0,
+            "survived_steps": 213,
+            "full_reference_steps": 589
+          }
+        },
+        {
+          "name": "push_up_start_001__A362",
+          "label": "push up start",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 188,
+          "duration": 3.76,
+          "frame_offset": 75805,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.47098,
+            "body_position_rmse_m": 0.11089,
+            "first_failure_seconds": 2.04,
+            "max_termination_margin": 1.0,
+            "survived_steps": 102,
+            "full_reference_steps": 187
+          }
+        },
+        {
+          "name": "burpee_003__A359",
+          "label": "burpee",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 528,
+          "duration": 10.56,
+          "frame_offset": 75993,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.15276,
+            "body_position_rmse_m": 0.15072,
+            "first_failure_seconds": 2.0,
+            "max_termination_margin": 1.0,
+            "survived_steps": 100,
+            "full_reference_steps": 527
+          }
+        },
+        {
+          "name": "lamenting_003__A101",
+          "label": "lamenting",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 470,
+          "duration": 9.4,
+          "frame_offset": 25895,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.64664,
+            "body_position_rmse_m": 0.20887,
+            "first_failure_seconds": 7.64,
+            "max_termination_margin": 1.0,
+            "survived_steps": 382,
+            "full_reference_steps": 469
+          }
+        },
+        {
+          "name": "desperate_prayer_R_001__A430",
+          "label": "desperate prayer",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 586,
+          "duration": 11.72,
+          "frame_offset": 78812,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.51674,
+            "body_position_rmse_m": 0.17914,
+            "first_failure_seconds": 7.16,
+            "max_termination_margin": 1.0,
+            "survived_steps": 358,
+            "full_reference_steps": 585
+          }
+        },
+        {
+          "name": "balled_up_R_001__A431",
+          "label": "balled up",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 551,
+          "duration": 11.02,
+          "frame_offset": 79398,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.31583,
+            "body_position_rmse_m": 0.1514,
+            "first_failure_seconds": 4.18,
+            "max_termination_margin": 1.0,
+            "survived_steps": 209,
+            "full_reference_steps": 550
+          }
+        },
+        {
+          "name": "small_heavy_two_hands_front_high_to_front_low_R_001__A520",
+          "label": "small heavy two hands front high to front low",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 385,
+          "duration": 7.7,
+          "frame_offset": 80938,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.59518,
+            "body_position_rmse_m": 0.0795,
+            "first_failure_seconds": 5.0,
+            "max_termination_margin": 1.0,
+            "survived_steps": 250,
+            "full_reference_steps": 384
+          }
+        },
+        {
+          "name": "big_light_two_hands_behind_high_to_behind_low_R_001__A521",
+          "label": "big light two hands behind high to behind low",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 441,
+          "duration": 8.82,
+          "frame_offset": 81323,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.47365,
+            "body_position_rmse_m": 0.08829,
+            "first_failure_seconds": 5.26,
+            "max_termination_margin": 1.0,
+            "survived_steps": 263,
+            "full_reference_steps": 440
+          }
+        },
+        {
+          "name": "idle_crawl_stop_002__A126",
+          "label": "crawl idle to idle",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 390,
+          "duration": 7.8,
+          "frame_offset": 82275,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.40674,
+            "body_position_rmse_m": 0.13864,
+            "first_failure_seconds": 5.04,
+            "max_termination_margin": 1.0,
+            "survived_steps": 252,
+            "full_reference_steps": 389
+          }
+        },
+        {
+          "name": "idle_crawl_stop_001__A127",
+          "label": "idle to crawl idle",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 457,
+          "duration": 9.14,
+          "frame_offset": 82665,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.47016,
+            "body_position_rmse_m": 0.15378,
+            "first_failure_seconds": 5.22,
+            "max_termination_margin": 1.0,
+            "survived_steps": 261,
+            "full_reference_steps": 456
+          }
+        },
+        {
+          "name": "reaching_down_R_003__A407",
+          "label": "reaching down",
+          "category": "失败动作",
+          "category_en": "Failed",
+          "frames": 577,
+          "duration": 11.54,
+          "frame_offset": 19880,
+          "stride": 30,
+          "evaluation": {
+            "failed": true,
+            "norm_return": 0.3043,
+            "body_position_rmse_m": 0.1762,
+            "first_failure_seconds": 4.32,
+            "max_termination_margin": 1.0,
+            "survived_steps": 216,
+            "full_reference_steps": 576
           }
         }
       ]

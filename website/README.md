@@ -46,9 +46,9 @@ action noise).  The standard full-library result is always kept separate in the 
 
 ## Interaction
 
-- Search or use the drop-down to choose among all 44 showcase clips.  The 29 successful
-  clips sort first, followed by a final "Failed" group with the 15 failed showcase clips;
-  the dedicated failure drop-down after the help section additionally expands all 50 examples.
+- Search or use the drop-down to choose among 200 motions.  The 153 successful clips sort
+  first, followed by a final "Failed" group with 47 real failures; the dedicated failure
+  drop-down after the help section expands 50 examples.
 - The separate failure drop-down expands 50 real failures from the full-library evaluation
   in the current build and sits below the help section.
 - Drag to orbit, right-drag to pan, scroll to zoom.

@@ -19,6 +19,7 @@ and fills the failure group with representative clips from the full evaluated li
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 import json
 import math
 from pathlib import Path
@@ -111,6 +112,23 @@ PENDING_CANDIDATES = [
     "scissor_kick_R_002__A362",
     "titan_run_R_001__A529",
 ]
+
+EXTRA_MOTION_QUOTAS = [
+    ("Locomotion", "更多行走运动", 45, 10),
+    ("Dances", "更多舞蹈", 25, 5),
+    ("Everyday", "更多日常动作", 22, 6),
+    ("Sport", "更多体育对抗", 16, 4),
+    ("Communication", "更多交流互动", 9, 3),
+    ("Interactions", "更多游戏交互", 4, 2),
+    ("Gaming", "更多游戏交互", 2, 2),
+    ("Other", "更多其他动作", 0, 1),
+]
+EXTRA_CATEGORY_ORDER = [
+    "更多行走运动", "更多舞蹈", "更多体育对抗", "更多日常动作",
+    "更多交流互动", "更多游戏交互", "更多其他动作",
+]
+EXTRA_TARGET = 156  # 44 curated + 156 additional = 200 main-list motions
+EXTRA_PACKAGE_CATEGORY = {package: category for package, category, _, _ in EXTRA_MOTION_QUOTAS}
 
 
 def json_num(x, digits=6):
@@ -301,8 +319,106 @@ CURATED_ORDER = [
 ]
 
 
+def select_extra_actions(library: dict, evaluation: dict, taxonomy: dict,
+                         curated_names: set[str]) -> list[dict]:
+    """Select 156 varied, non-mirror clips across the full evaluated library."""
+    per_clip = evaluation["per_clip_precise"]
+    motions = library["motions"]
+    group_ids = taxonomy["clip_group_ids"]
+    family_ids = taxonomy["clip_family_ids"]
+    families = taxonomy["families"]
+    groups = taxonomy["groups"]
+    name_to_family = {m["name"]: family_ids[i] for i, m in enumerate(motions)}
+    used_families = {name_to_family[n] for n in curated_names if n in name_to_family}
+    buckets = defaultdict(lambda: {"success": [], "failure": []})
+
+    for i, motion in enumerate(motions):
+        name = motion["name"]
+        if name in curated_names or name.endswith("_M"):
+            continue
+        rec = per_clip.get(name)
+        if not rec:
+            continue
+        duration = motion["resampled_frames"] * 0.02
+        if duration < 2.0 or duration > 12.0:
+            continue
+        package = groups[group_ids[i]]["package"]
+        family = family_ids[i]
+        content = families[family].get("content_name") or name.rsplit("__", 1)[0]
+        label = content.replace("_R", "").replace("_", " ").strip()
+        if not label:
+            label = name.rsplit("__", 1)[0].replace("_", " ")
+        if rec["failed"]:
+            fail_s = rec.get("first_failure_seconds")
+            if fail_s is None:
+                continue
+            # Prefer instructive failures after a real tracking attempt, not immediate drops.
+            score = (min(fail_s, 5.0) - 0.04 * abs(duration - 6.0)
+                     - 0.15 * rec["body_position_rmse_m"])
+            buckets[package]["failure"].append((score, name, family, label))
+        else:
+            score = (rec["norm_return"] - 0.12 * rec["max_termination_margin"]
+                     - 0.008 * abs(duration - 5.0))
+            buckets[package]["success"].append((score, name, family, label))
+
+    for bucket in buckets.values():
+        bucket["success"].sort(reverse=True)
+        bucket["failure"].sort(reverse=True)
+
+    chosen = []
+    chosen_names = set()
+    label_counts = defaultdict(int)
+
+    def take(package: str, kind: str, count: int) -> int:
+        if count <= 0:
+            return 0
+        added = 0
+        remaining = []
+        for item in buckets[package][kind]:
+            _, name, family, label = item
+            if (added < count and name not in chosen_names and family not in used_families
+                    and name not in curated_names):
+                label_counts[label] += 1
+                display = label if label_counts[label] == 1 else f"{label} · {name.rsplit('__', 1)[-1]}"
+                rec = eval_record(per_clip, name)
+                chosen.append({
+                    "name": name,
+                    "label": display,
+                    "eval": rec,
+                    "kind": kind,
+                    "browser_category": EXTRA_PACKAGE_CATEGORY[package],
+                })
+                chosen_names.add(name)
+                used_families.add(family)
+                added += 1
+            elif name not in chosen_names and family not in used_families:
+                remaining.append(item)
+        buckets[package][kind] = remaining
+        return added
+
+    for package, _, success_quota, failure_quota in EXTRA_MOTION_QUOTAS:
+        take(package, "success", success_quota)
+        take(package, "failure", failure_quota)
+
+    # Fill any category shortfall from every remaining evaluated clip, keeping families unique.
+    fill_kinds = ["success", "failure"]
+    while len(chosen) < EXTRA_TARGET:
+        progressed = False
+        for package in sorted(buckets):
+            for kind in fill_kinds:
+                if len(chosen) >= EXTRA_TARGET:
+                    break
+                if take(package, kind, 1):
+                    progressed = True
+        if not progressed:
+            break
+    if len(chosen) != EXTRA_TARGET:
+        raise RuntimeError(f"Could only select {len(chosen)} extra motions; expected {EXTRA_TARGET}")
+    return chosen
+
+
 def export_motions(library: dict, evaluation: dict | None, out_dir: Path,
-                   stress_evaluation: dict | None = None):
+                   stress_evaluation: dict | None = None, taxonomy: dict | None = None):
     by_name = {m["name"]: m for m in library["motions"]}
     states = np.load(MOTION_DIR / "states.npy", mmap_mode="r")
     visual_model = mujoco.MjModel.from_xml_path(str(ROBOT_XML))
@@ -317,6 +433,7 @@ def export_motions(library: dict, evaluation: dict | None, out_dir: Path,
     missing = [n for n in curated_names if n not in by_name]
     if missing:
         raise ValueError(f"Curated clips missing from Q1 library: {missing}")
+    extra_actions = []
 
     if evaluation is not None:
         failures = select_failures(evaluation, curated_names)
@@ -349,6 +466,9 @@ def export_motions(library: dict, evaluation: dict | None, out_dir: Path,
             })
         pending = True
 
+    if evaluation is not None and taxonomy is not None:
+        extra_actions = select_extra_actions(library, evaluation, taxonomy, set(curated_names))
+
     all_names = []
     for name, _, _ in CURATED_ORDER:
         if name not in all_names:
@@ -356,6 +476,9 @@ def export_motions(library: dict, evaluation: dict | None, out_dir: Path,
     for failure in failures:
         if failure["name"] not in all_names:
             all_names.append(failure["name"])
+    for action in extra_actions:
+        if action["name"] not in all_names:
+            all_names.append(action["name"])
 
     blob = bytearray()
     offsets = {}
@@ -439,6 +562,43 @@ def export_motions(library: dict, evaluation: dict | None, out_dir: Path,
         if rows:
             categories.append({"name": group_name, "name_en": group_en, "clips": rows})
     categories.sort(key=lambda item: category_priority.get(item["name"], 99))
+
+    extra_success = defaultdict(list)
+    extra_failures = []
+    for action in extra_actions:
+        name = action["name"]
+        rec = action["eval"]
+        clip = by_name[name]
+        package = None
+        # The package is recovered from the selection category by the first matching family;
+        # keep the broad browser group stored on the action at selection time below.
+        package = action.get("browser_category")
+        row = {
+            "name": name,
+            "label": action["label"],
+            "category": package or ("失败动作" if rec["failed"] else "更多动作"),
+            "category_en": "More motions" if not rec["failed"] else "Failed",
+            "frames": int(clip["resampled_frames"]),
+            "duration": round(clip["resampled_frames"] * 0.02, 2),
+            "frame_offset": offsets[name]["frame_offset"],
+            "stride": WEB_STRIDE,
+            "evaluation": rec,
+        }
+        if rec["failed"]:
+            row["category"] = "失败动作"
+            extra_failures.append(row)
+        else:
+            extra_success[package or "更多动作"].append(row)
+    for category_name in EXTRA_CATEGORY_ORDER:
+        rows = extra_success.get(category_name)
+        if rows:
+            categories.append({
+                "name": category_name,
+                "name_en": category_name.removeprefix("更多"),
+                "clips": rows,
+            })
+
+    failed_showcase.extend(extra_failures)
     if failed_showcase:
         for row in failed_showcase:
             row["category"] = "失败动作"
@@ -516,6 +676,7 @@ def export_motions(library: dict, evaluation: dict | None, out_dir: Path,
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--library", default=str(MOTION_DIR / "library.json"))
+    p.add_argument("--categories", default=str(ROOT / "configs/curricula/bones_seed_categories.json"))
     p.add_argument("--evaluation", help="full_evaluation.json from scripts/evaluate.py")
     p.add_argument("--stress-evaluation", help="Optional stress-test evaluation used when standard failures < 50")
     p.add_argument("--output-dir", default=str(OUT_DIR))
@@ -530,9 +691,10 @@ def main():
     if args.stress_evaluation:
         stress_evaluation = json.loads(Path(args.stress_evaluation).read_text())
     library = json.loads(Path(args.library).read_text())
+    taxonomy = json.loads(Path(args.categories).read_text())
 
     model_meta, model_bytes = export_model(out)
-    demo, motion_bytes = export_motions(library, evaluation, out, stress_evaluation)
+    demo, motion_bytes = export_motions(library, evaluation, out, stress_evaluation, taxonomy)
     report = {
         "model_bodies": len(model_meta["bodies"]),
         "model_meshes": len(model_meta["meshes"]),

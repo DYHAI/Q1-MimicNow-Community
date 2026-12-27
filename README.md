@@ -5,6 +5,9 @@ Q1（22 自由度），同时保留 Unitree G1（29 自由度）模型与 RTX 50
 
 原始论文：[MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula](https://arxiv.org/abs/2612.39768)
 
+**公开在线演示**：[Q1 MimicNow Web Demo](https://dyhai.github.io/Q1-MimicNow-Community/?clip=walk_hands_on_back_loop_001__A182)
+（[仓库首页入口](https://dyhai.github.io/Q1-MimicNow-Community/)）
+
 > 三维网页播放的是 Q1 参考动作轨迹；动作是否成功、终止 margin、首次失败时间和位置 RMSE
 > 来自 MuJoCo/Newton 仿真中策略的完整评测。网页不会把参考播放伪装成浏览器内策略推理。
 
@@ -19,7 +22,7 @@ Q1（22 自由度），同时保留 Unitree G1（29 自由度）模型与 RTX 50
 - **训练权重**：`weights/` 存放本机训练的 G1 900 s、G1 5,100 iter 与 Q1 5,100 iter 权重；
   `checkpoints/` 保留原始 MimicNow 的 10 个 G1 seeds。
 - **真实评测**：`results/` 存放训练日志、耗时与 129,514 段全库评测 JSON。
-- **Q1 Web 演示站**：`website/`，支持 44 段分类动作、可搜索下拉、独立失败动作下拉、
+- **Q1 Web 演示站**：`website/`，支持 200 段分类动作、可搜索下拉、独立 50 项失败动作下拉、
   Three.js Q1 网格动画、可选残影（默认关闭）、镜头跟随与评测指标。
 
 ## 结果
@@ -207,10 +210,10 @@ python3 -m http.server 8080
   --evaluation results/q1_5100steps_129514/full_evaluation.json
 ```
 
-右侧主下拉和滚动列表保留全部 44 段精选动作，但先按行走、运动、舞蹈、旋转跳跃、地面动作展示 29 段
-成功动作，再把 15 段精选失败动作作为主列表末尾的“失败动作”分组。独立失败动作区位于“操作帮助”之后，默认收起为紧凑条，展开后提供下拉菜单，
+右侧主下拉和滚动列表共 200 段动作：先展示 153 段成功动作并按行走、运动、舞蹈、旋转跳跃、地面动作、
+日常、交流、游戏等类别排列，再把 47 段真实失败动作作为主列表末尾的“失败动作”分组。独立失败动作区位于“操作帮助”之后，默认收起为紧凑条，展开后提供下拉菜单，
 失败项直接来自 129,514 段全库评测，共列出 50 个真实失败动作（15 个精选失败 + 35 个额外失败样本）。
-页面共可播放 79 段不同轨迹（44 段主列表 + 35 段额外失败样本），交互和重建
+页面共可播放 229 段不同轨迹（200 段主列表 + 29 段额外失败样本），交互和重建
 说明见 [website/README.md](website/README.md)。
 
 网页把 free-joint 的绝对 root pose 直接应用到 pelvis，不再重复叠加 MuJoCo 的
