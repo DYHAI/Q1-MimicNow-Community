@@ -105,6 +105,22 @@ print(f"FP8 world-model layers: {fp8.convert(wm)}", flush=True)
 pi = Policy(OBS_DIM, GOAL_FRAME_DIM * K, hist=args.hist, hidden=tuple(args.policy_hidden),
             action_prior=args.action_prior, action_prior_rho=args.action_prior_rho).to(dev)
 pi.set_symmetric(True)  # left-right symmetric by construction: one network, mirrored second pass
+if args.init_policy:
+    init_path = os.path.abspath(args.init_policy)
+    init_ck = torch.load(init_path, map_location=dev, weights_only=False)
+    init_arch = init_ck.get("architecture", {})
+    expected_arch = {
+        "policy_hidden": list(args.policy_hidden), "hist": args.hist, "goal_frames": args.goal_frames,
+        "obs_dim": OBS_DIM, "z_dim": 32, "action_prior": args.action_prior,
+        "action_prior_rho": args.action_prior_rho,
+    }
+    if init_arch != expected_arch:
+        raise ValueError(f"init policy architecture differs: checkpoint={init_arch}, requested={expected_arch}")
+    if init_ck.get("args", {}).get("robot") != args.robot:
+        raise ValueError(f"init policy robot differs: checkpoint={init_ck.get('args', {}).get('robot')}, requested={args.robot}")
+    pi.load_state_dict(init_ck["pi"])
+    print(f"warm-start policy: {init_path} (iteration {init_ck.get('iteration')}, sim_steps {init_ck.get('sim_steps')})",
+          flush=True)
 print(f"FP8 policy layers (actor update): {fp8.convert(pi)}", flush=True)
 critic = TwinCritic(INV_DIM + CRITIC_EXTRA + GOAL_FRAME_DIM * K, args.critic_smoothness).to(dev)
 for module in (wm, pi, critic):
@@ -193,6 +209,7 @@ with launch_simulation(sim_cfg, args):
     learner.start_hooks += [adaptive.record_accepted]
 
     collector = Collector(env, pi, mdp, compile_collection(collection_mdp, K), replay, world, args, clock)
+    collector.sim_steps = int(args.initial_sim_steps)
 
     n = fs.set_mirror_pooling(motion.names)  # mirror twins share their failure statistics
     print(f"mirror pooling: hazard statistics shared by {n} twin clip pairs", flush=True)
@@ -306,11 +323,13 @@ with launch_simulation(sim_cfg, args):
 
     # ---- training loop ------------------------------------------------------------------------------------------------
     actor_start_it = None
-    for it in range(args.iterations):
+    start_it = int(args.start_iteration)
+    for local_it, it in enumerate(range(start_it, args.iterations)):
         if not clock.can_update():
             break
         iteration_start, compile_before = time.monotonic(), clock.compile_s
-        if state["t1"] is None and it % 50 == 0:  # the state clock: t0 and t1 from the number of failing clips
+        if (state["t1"] is None and actor_start_it is not None
+                and local_it % 50 == 0):  # the state clock: t0 and t1 from the number of failing clips
             failing = int((fs.clip_mass > 1e-3).sum())
             state["peak"] = max(state["peak"], failing)
             now = schedule_time(it)
@@ -331,12 +350,12 @@ with launch_simulation(sim_cfg, args):
                 and schedule_time(it) >= exam.get("next_evidence", ev_from)):
             screen_evidence(it)
         lr = set_lrs(it)
-        if actor_start_it is None and it >= args.wm_only_iters:
-            actor_start_it = it
+        if actor_start_it is None and local_it >= args.wm_only_iters:
+            actor_start_it = local_it
         step_acc += 1.0 / args.utd
         n = int(step_acc)
         step_acc -= n
-        overlap = actor_start_it is not None and it >= actor_start_it + 50
+        overlap = actor_start_it is not None and local_it >= actor_start_it + 50
         if overlap and overlap_stream is None:
             # Both snapshot slots hold the current policy; graphs were captured during the serial warmup.
             overlap_stream = torch.cuda.Stream()
@@ -347,7 +366,7 @@ with launch_simulation(sim_cfg, args):
         if overlap:
             # Slot it % 2 was written after update it - 2 (the update running now writes the other slot).
             torch.cuda.current_stream().wait_event(overlap_ready[it % 2])
-            collector.load(it % 2)
+            collector.load(local_it % 2)
         with clock.phase("simulator_collection_reset_observation"):
             collector.collect(n, stats, deferred=overlap)
         if overlap:
@@ -359,7 +378,7 @@ with launch_simulation(sim_cfg, args):
         if overlap:
             collector.apply_staged(overlap_stream)
         with clock.first_update("wm", True):
-            for _ in range(args.wm_batches_after_warmup if it >= args.wm_batch_switch_iter else args.wm_batches):
+            for _ in range(args.wm_batches_after_warmup if local_it >= args.wm_batch_switch_iter else args.wm_batches):
                 wm_loss, wm_err = world.update(buffer)
         agg["wm"].append(wm_loss), agg["wm8"].append(wm_err)
         if actor_start_it is not None:
@@ -368,11 +387,11 @@ with launch_simulation(sim_cfg, args):
             agg["pi"].append(pl), agg["v"].append(vl), agg["ir"].append(ir), agg["gn"].append(gn), agg["surv"].append(surv)
             agg["tv"].append(learner.last_target_var)
         if overlap:
-            collector.snapshot(it % 2)
-            overlap_ready[it % 2].record()
+            collector.snapshot(local_it % 2)
+            overlap_ready[local_it % 2].record()
         stream_context.__exit__(None, None, None)
 
-        if (it + 1) % args.log_every == 0:
+        if (local_it + 1) % args.log_every == 0:
             if overlap:
                 torch.cuda.current_stream().wait_stream(overlap_stream)  # logged values come from the learning stream
             mean = lambda x: torch.stack([torch.as_tensor(v, device=dev) for v in x]).mean().item() if x else 0.0  # noqa: E731

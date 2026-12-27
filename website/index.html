@@ -89,6 +89,12 @@
         <span class="toggle-text">自动环绕</span>
         <kbd>A</kbd>
       </label>
+      <label class="toggle">
+        <input type="checkbox" id="opt-ground" checked>
+        <span class="switch"></span>
+        <span class="toggle-text">地面贴合修正</span>
+        <kbd>C</kbd>
+      </label>
       <div class="slider">
         <div class="slider-head"><span>播放速度</span><output id="out-speed">1.00×</output></div>
         <input type="range" id="opt-speed" min="0.25" max="2" step="0.05" value="1">
@@ -106,7 +112,7 @@
       <summary><h2>操作帮助</h2></summary>
       <p>拖动空白处旋转视角，右键平移，滚轮缩放。</p>
       <p><kbd>Space</kbd> 播放 / 暂停 · <kbd>R</kbd> 重播 · <kbd>N</kbd> / <kbd>B</kbd> 下一段 / 上一段 · <kbd>/</kbd> 搜索。</p>
-      <p class="about">三维视图播放 Q1 参考轨迹；底部的终止 Margin、成功/失败与 RMSE 来自仿真策略的全库评测。</p>
+      <p class="about">三维视图播放 Q1 参考轨迹；地面贴合修正会按帧抬高视觉 root 以避免参考网格穿地，关闭后显示未修正轨迹。底部的终止 Margin、成功/失败与 RMSE 来自仿真策略的全库评测。</p>
       <p class="about" id="about"></p>
     </details>
   </aside>

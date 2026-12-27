@@ -46,6 +46,13 @@ def main():
     p.add_argument("--cache-dir", help="Persistent compile caches (default: <run-dir>/code_cache)")
     p.add_argument("--evaluate", action="store_true", help="Evaluate final.pt with scripts/evaluate.py after training")
     p.add_argument("--iterations", type=int, help="Override the config's iteration cap")
+    p.add_argument("--init-policy", help="Warm-start the policy from an evaluation checkpoint")
+    p.add_argument("--start-iteration", type=int,
+                   help="Completed iterations before this run (default: checkpoint iteration)")
+    p.add_argument("--initial-sim-steps", type=int,
+                   help="Completed simulator environment steps (default: checkpoint sim_steps)")
+    p.add_argument("--checkpoint-seconds", type=float, nargs="*",
+                   help="Save intermediate at_XXXXs.pt checkpoints at these process times")
     p.add_argument("--robot", choices=("q1", "g1"), help="Override the config's robot profile")
     p.add_argument("--motion-dir", help="Override the config's prepared motion store")
     p.add_argument("--schedule-wall-seconds", type=float,
@@ -91,6 +98,23 @@ def main():
     config = yaml.safe_load(config_path.read_text()) or {}
     if args.iterations is not None:
         config["iterations"] = args.iterations
+    if args.init_policy:
+        import torch
+        checkpoint_path = Path(args.init_policy).resolve()
+        checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
+        if checkpoint.get("checkpoint_type") != "evaluation" or "pi" not in checkpoint:
+            p.error("--init-policy expects an evaluation checkpoint with policy weights")
+        config["init_policy"] = str(checkpoint_path)
+        if args.start_iteration is None:
+            config["start_iteration"] = int(checkpoint.get("iteration", 0))
+        if args.initial_sim_steps is None:
+            config["initial_sim_steps"] = int(checkpoint.get("sim_steps", 0))
+    if args.start_iteration is not None:
+        config["start_iteration"] = args.start_iteration
+    if args.initial_sim_steps is not None:
+        config["initial_sim_steps"] = args.initial_sim_steps
+    if args.checkpoint_seconds is not None:
+        config["checkpoint_seconds"] = args.checkpoint_seconds
     if args.robot is not None:
         config["robot"] = args.robot
     if args.motion_dir is not None:

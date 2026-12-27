@@ -15,6 +15,12 @@ def build_parser():
     p.add_argument("--schedule_end_iteration", type=int, default=None,
                    help='Map the schedule clock linearly onto iterations 0..this value')
     p.add_argument("--iterations", type=int, default=250000, help='Upper bound on iterations (the budget ends the run)')
+    p.add_argument("--init_policy", default=None,
+                   help='Warm-start policy weights/normalizers from an evaluation checkpoint (WM and critic start fresh)')
+    p.add_argument("--start_iteration", type=int, default=0,
+                   help='Completed iterations before this run; used for global logging/schedules')
+    p.add_argument("--initial_sim_steps", type=int, default=0,
+                   help='Simulator environment steps completed before this run; used for global accounting')
     p.add_argument("--checkpoint_seconds", type=float, nargs='*', default=[], help='Process times [s] at which to also save at_XXXXs.pt (+ _live)')
     p.add_argument("--log_every", type=int, default=50)
     # Benchmark and data
@@ -123,5 +129,9 @@ def parse_args(argv=None, extend=None):
         p.error("The benchmark's observation protocol needs hist=10 and goal_frames=10")
     if args.search_groups * args.search_variants != args.validation_envs:
         p.error("The local search needs validation_envs = search_groups x search_variants")
+    if args.start_iteration < 0 or args.initial_sim_steps < 0:
+        p.error("start_iteration and initial_sim_steps must be nonnegative")
+    if args.iterations <= args.start_iteration:
+        p.error("iterations must be greater than start_iteration")
     args.imagination_steps = args.horizon  # control steps covered by one imagined rollout
     return args

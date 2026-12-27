@@ -34,7 +34,8 @@ MOTION_DIR = ROOT / "data/bones_seed/q1_50hz"
 OUT_DIR = ROOT / "website/assets"
 CONTROL_FPS = 50
 STATE_WIDTH = 62
-WEB_STRIDE = 29  # root xyz, root quaternion xyzw, 22 hinge angles
+WEB_STRIDE = 30  # root xyz, root quaternion xyzw, 22 hinge angles, visual ground-clearance lift
+GROUND_CLEARANCE_EPS_M = 0.002
 
 # The six groups and motion names mirror the curated MimicNow browser demo.  Every name
 # exists in BONES-SEED; labels are translated for the Chinese Q1 page.
@@ -304,6 +305,14 @@ def export_motions(library: dict, evaluation: dict | None, out_dir: Path,
                    stress_evaluation: dict | None = None):
     by_name = {m["name"]: m for m in library["motions"]}
     states = np.load(MOTION_DIR / "states.npy", mmap_mode="r")
+    visual_model = mujoco.MjModel.from_xml_path(str(ROBOT_XML))
+    visual_data = mujoco.MjData(visual_model)
+    visual_geoms = [
+        g for g in range(visual_model.ngeom)
+        if visual_model.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH
+        and visual_model.geom_contype[g] == 0
+    ]
+    joint_qpos_adr = [int(visual_model.jnt_qposadr[visual_model.joint(n).id]) for n in library["joint_names"]]
     curated_names = [name for name, _, _ in CURATED_ORDER]
     missing = [n for n in curated_names if n not in by_name]
     if missing:
@@ -361,6 +370,31 @@ def export_motions(library: dict, evaluation: dict | None, out_dir: Path,
         matrices = raw[:, 3:12].reshape(-1, 3, 3)
         packed[:, 3:7] = Rotation.from_matrix(matrices).as_quat().astype(np.float32)  # xyzw
         packed[:, 7:29] = raw[:, 18:40]  # 22 Q1 joint angles
+        # Retargeting clamps the pelvis root, not every visual link.  During crouches,
+        # crawls and floor work, hands/feet/head can therefore be a few millimetres to
+        # ~16 cm below z=0 in the reference.  Store a per-frame, nonnegative clearance
+        # lift so the browser can keep the rendered mesh on top of the floor without
+        # modifying the motion used for training/evaluation.
+        lifts = np.zeros(n, dtype=np.float32)
+        for frame in range(n):
+            q = raw[frame]
+            visual_data.qpos[:3] = q[:3]
+            quat_xyzw = packed[frame, 3:7]
+            visual_data.qpos[3:7] = quat_xyzw[[3, 0, 1, 2]]
+            for joint_index, qpos_adr in enumerate(joint_qpos_adr):
+                visual_data.qpos[qpos_adr] = q[18 + joint_index]
+            mujoco.mj_kinematics(visual_model, visual_data)
+            min_z = float("inf")
+            for geom_id in visual_geoms:
+                mesh_id = visual_model.geom_dataid[geom_id]
+                va = visual_model.mesh_vertadr[mesh_id]
+                vn = visual_model.mesh_vertnum[mesh_id]
+                row_z = visual_data.geom_xmat[geom_id].reshape(3, 3)[2]
+                z = (visual_model.mesh_vert[va:va + vn] @ row_z + visual_data.geom_xpos[geom_id, 2]).min()
+                if z < min_z:
+                    min_z = float(z)
+            lifts[frame] = max(0.0, GROUND_CLEARANCE_EPS_M - min_z)
+        packed[:, 29] = lifts
         offsets[name] = {"frame_offset": len(blob) // (WEB_STRIDE * 4), "frames": n}
         blob += packed.tobytes()
     (out_dir / "q1_motions.bin").write_bytes(blob)
@@ -442,6 +476,7 @@ def export_motions(library: dict, evaluation: dict | None, out_dir: Path,
         "library_motion_count": int(library["motion_count"]),
         "library_frame_count": int(library["num_frames"]),
         "default_clip": default_clip,
+        "ground_clearance_epsilon_m": GROUND_CLEARANCE_EPS_M,
         "categories": categories,
         "failures": failure_rows,
         "failure_group_pending": pending,

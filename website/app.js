@@ -29,6 +29,7 @@ const state = {
   follow: true,
   ghost: true,
   rotate: false,
+  groundFix: true,
   lastFrame: 0,
 };
 
@@ -159,6 +160,12 @@ function createRobot(meta, geometries, ghost = false) {
 
   const bodyById = new Map(meta.bodies.map((b) => [b.id, b]));
   const pelvisBody = meta.bodies.find((b) => b.name === 'pelvis') ?? meta.bodies[0];
+  // A free-joint root pose is absolute in MuJoCo: motion root translation/quaternion replaces
+  // the pelvis body's rest transform.  Keeping body_pos=(0,0,0.419) here would add a second
+  // root height while upright and rotate that offset below the robot when it flips.
+  const pelvisGroup = groups.get(pelvisBody.id);
+  pelvisGroup.position.set(0, 0, 0);
+  pelvisGroup.quaternion.identity();
   for (const body of meta.bodies) {
     const group = groups.get(body.id);
     if (body.id === pelvisBody.id) continue;
@@ -167,7 +174,7 @@ function createRobot(meta, geometries, ghost = false) {
   }
   // The pelvis is the floating base, so its pose comes from the motion, not from its
   // MuJoCo default body position.  All descendants stay attached beneath it.
-  root.add(groups.get(pelvisBody.id));
+  root.add(pelvisGroup);
 
   meta.geoms.forEach((geom, index) => {
     const body = bodyById.get(geom.body);
@@ -309,7 +316,10 @@ function poseRobot(robot, clip, seconds, trail = false) {
   rootPosition.set(
     motionBuffer[a] + (motionBuffer[b] - motionBuffer[a]) * alpha,
     motionBuffer[a + 1] + (motionBuffer[b + 1] - motionBuffer[a + 1]) * alpha,
-    motionBuffer[a + 2] + (motionBuffer[b + 2] - motionBuffer[a + 2]) * alpha,
+    motionBuffer[a + 2] + (motionBuffer[b + 2] - motionBuffer[a + 2]) * alpha
+      + (state.groundFix
+        ? motionBuffer[a + 29] + (motionBuffer[b + 29] - motionBuffer[a + 29]) * alpha
+        : 0),
   );
   robot.root.position.copy(rootPosition);
 
@@ -650,6 +660,7 @@ function bindUi() {
     state.rotate = event.target.checked;
     controls.autoRotate = state.rotate;
   };
+  $('opt-ground').onchange = (event) => { state.groundFix = event.target.checked; };
   $('btn-play').onclick = () => setPlaying(!state.playing);
   $('btn-restart').onclick = restart;
   $('side-open').onclick = () => $('side').classList.add('open');
@@ -682,6 +693,9 @@ function bindUi() {
     } else if (key === 'a') {
       $('opt-rotate').checked = !$('opt-rotate').checked;
       $('opt-rotate').onchange({ target: $('opt-rotate') });
+    } else if (key === 'c') {
+      $('opt-ground').checked = !$('opt-ground').checked;
+      $('opt-ground').onchange({ target: $('opt-ground') });
     } else if (key === '/') {
       $('filter').focus();
       event.preventDefault();
@@ -796,6 +810,7 @@ window.q1Demo = {
     time: state.time,
     playing: state.playing,
     speed: state.speed,
+    groundFix: state.groundFix,
     duration: currentClip.duration,
     evaluation: currentClip.evaluation,
     assessmentReady: !demoData.failure_group_pending,

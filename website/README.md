@@ -40,8 +40,8 @@ action noise).  The standard full-library result is always kept separate in the 
 - `app.js`: Three.js rendering, Q1 kinematics, motion playback, drop-downs and metrics.
 - `vendor/`: Three.js 0.160.0 and its MIT license.
 - `assets/q1_model.{json,bin}`: compiled Q1 visual meshes and body/joint description.
-- `assets/q1_motions.bin`: 50 Hz trajectories, 29 float32 values/frame (root xyz, root
-  quaternion xyzw, 22 hinge angles).
+- `assets/q1_motions.bin`: 50 Hz trajectories, 30 float32 values/frame (root xyz, root
+  quaternion xyzw, 22 hinge angles, and a per-frame visual ground-clearance lift).
 - `assets/demo.json`: curated categories, clip offsets, and full-evaluation records.
 
 ## Interaction
@@ -51,4 +51,5 @@ action noise).  The standard full-library result is always kept separate in the 
   in the current build.
 - Drag to orbit, right-drag to pan, scroll to zoom.
 - `Space`: play/pause, `R`: restart, `N`/`B`: next/previous clip, `G`: motion trail,
-  `L`: loop, `F`: camera follow, `A`: auto-orbit, `/`: search.
+  `L`: loop, `F`: camera follow, `A`: auto-orbit, `C`: ground-clearance correction,
+  `/`: search.
