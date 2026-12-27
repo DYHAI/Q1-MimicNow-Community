@@ -50,6 +50,7 @@ action noise).  The standard full-library result is always kept separate in the 
 - The separate failure drop-down expands 50 real failures from the full-library evaluation
   in the current build.
 - Drag to orbit, right-drag to pan, scroll to zoom.
-- `Space`: play/pause, `R`: restart, `N`/`B`: next/previous clip, `G`: motion trail,
+- `Space`: play/pause, `R`: restart, `N`/`B`: next/previous clip, `G`: optional motion
+  trail (blue trail is off by default),
   `L`: loop, `F`: camera follow, `A`: auto-orbit, `C`: ground-clearance correction,
   `/`: search.

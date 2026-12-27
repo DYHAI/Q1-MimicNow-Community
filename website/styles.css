@@ -184,37 +184,55 @@ select:focus { border-color: #8eb0ff; box-shadow: 0 0 0 3px rgba(36, 107, 253, 0
   overflow: hidden;
 }
 .failure-box summary {
+  position: relative;
   display: flex;
-  min-height: 50px;
+  min-height: 44px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 9px 11px;
+  padding: 7px 34px 7px 11px;
   cursor: pointer;
   list-style: none;
 }
 .failure-box summary::-webkit-details-marker { display: none; }
+.failure-box summary::after {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 1.6px solid #b47772;
+  border-bottom: 1.6px solid #b47772;
+  content: "";
+  transform: translateY(-67%) rotate(45deg);
+  transition: transform .16s;
+}
+.failure-box[open] summary::after { transform: translateY(-25%) rotate(225deg); }
 .failure-box summary > span:first-child { display: flex; flex-direction: column; gap: 2px; }
 .failure-box summary b { color: #a5342d; font-size: 12px; }
 .failure-box summary small { color: #a27672; font-size: 10px; }
 .failure-badge { min-width: 27px; padding: 3px 7px; border-radius: 999px; background: var(--red-soft); color: var(--red); font-size: 10px; font-weight: 780; text-align: center; }
 .failure-badge.pending { background: var(--amber-soft); color: var(--amber); }
-.failure-body { padding: 0 10px 10px; border-top: 1px solid #f3ddda; }
+.failure-body { padding: 0 9px 8px; border-top: 1px solid #f3ddda; }
+.failure-body .select-label { margin-top: 8px; }
+.failure-body select { height: 34px; font-size: 12px; }
 .failure-select select { border-color: #efc8c4; background: #fff; color: #9f3530; }
-.failed-list { max-height: 146px; margin-top: 7px; overflow: auto; scrollbar-width: thin; scrollbar-color: #e6c2be transparent; }
+.failed-list { max-height: 88px; margin-top: 5px; overflow: auto; scrollbar-width: thin; scrollbar-color: #e6c2be transparent; }
 .failed-item {
   display: flex;
   width: 100%;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 7px 8px;
+  padding: 5px 7px;
   border: 0;
   border-radius: 8px;
   background: transparent;
   text-align: left;
   cursor: pointer;
 }
+.failed-item .clip-name { font-size: 12px; }
+.failed-meta { font-size: 9px; }
 .failed-item:hover { background: #fff0ee; }
 .failed-item.active { background: #fbe1de; color: #8e2b26; }
 .failed-meta { flex: 0 0 auto; color: #b06c67; font-size: 10px; font-variant-numeric: tabular-nums; }

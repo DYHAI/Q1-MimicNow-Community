@@ -27,7 +27,7 @@ const state = {
   speed: 1,
   loop: true,
   follow: true,
-  ghost: true,
+  ghost: false,
   rotate: false,
   groundFix: true,
   lastFrame: 0,
@@ -432,7 +432,7 @@ function rebuildFailureUi() {
   const failures = demoData.failures;
   const protocol = demoData.failure_protocol;
   const group = $('failure-group');
-  group.open = true;
+  group.open = false;
   const stressOnly = !pending && protocol?.kind === 'stress' && protocol.standard_failures === 0;
   $('failure-title').textContent = pending ? '高难候选' : stressOnly ? '压力测试失败' : '失败动作';
   $('failure-select-label').textContent = pending ? '下拉查看高难候选' : '下拉查看失败动作';
@@ -777,7 +777,7 @@ async function boot() {
   const geometries = cachedGeometryBuilder(modelAssets, modelBin);
   solidRobot = createRobot(modelAssets, geometries, false);
   ghostRobot = createRobot(modelAssets, geometries, true);
-  ghostRobot.root.visible = true;
+  ghostRobot.root.visible = false;
   scene.add(ghostRobot.root, solidRobot.root);
 
   flattenDemo();
