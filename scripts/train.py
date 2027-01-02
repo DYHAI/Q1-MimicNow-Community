@@ -14,6 +14,7 @@ import time
 PROCESS_START = time.monotonic()
 
 import argparse
+import json
 import os
 from pathlib import Path
 import runpy
@@ -145,7 +146,12 @@ def evaluate(run_dir, config_path):
     import yaml
     from mimicnow.config import build_parser
     config = yaml.safe_load(Path(config_path).read_text()) or {}
-    motion_dir = config.get("motion_dir", build_parser().get_default("motion_dir"))
+    # mimicnow/train.py writes args.json from the effective arguments: the YAML config
+    # plus the CLI overrides of this script (--robot, --motion-dir, ...). Use that, so
+    # the evaluation runs on the motion store the policy was actually trained on.
+    args_path = run_dir / "args.json"
+    trained_args = json.loads(args_path.read_text(encoding="utf-8")) if args_path.exists() else {}
+    motion_dir = trained_args.get("motion_dir") or config.get("motion_dir") or build_parser().get_default("motion_dir")
     command = [sys.executable, str(ROOT / "scripts/evaluate.py"), "--motion-dir", motion_dir,
                "--checkpoint", str(run_dir / "final.pt"), "--output", str(run_dir / "final_evaluation.json")]
     with (run_dir / "final_evaluation.log").open("w") as log:
